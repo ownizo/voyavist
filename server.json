@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ownizo/voyavist",
+  "title": "Voyavist travel insurance",
+  "description": "Live travel insurance offers for a trip, with cover, excess and buy links. Sold by HelloSafe.",
+  "version": "1.0.0",
+  "websiteUrl": "https://voyavist.com",
+  "remotes": [{ "type": "streamable-http", "url": "https://voyavist.com/mcp" }]
+}

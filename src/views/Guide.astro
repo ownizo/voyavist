@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AnnualTool from '../components/AnnualTool.astro';
+import FlightTool from '../components/FlightTool.astro';
+import Credit from '../components/Credit.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { GUIDE_KEYS, GUIDE_SLUGS, guidePath, pagePath, type GuideKey, type Locale } from '../routes';
+import { reviewedOn } from '../data/review';
+import { PHOTOS } from '../data/photos';
+import { t } from '../ui';
+import { EDITOR, SITE } from '../site';
+import { abs, breadcrumbs, longDate, orgId, person } from '../lib/seo';
+import { typo } from '../lib/links';
+const { entry, locale } = Astro.props as { entry: CollectionEntry<'guides'>; locale: Locale };
+const d = entry.data; const key = d.key as GuideKey; const ui = t(locale); const g = ui.guide;
+const n = (s: string) => typo(s, locale);
+const { Content } = await render(entry);
+const path = guidePath(locale, key);
+const reviewed = reviewedOn(locale, key);
+const next = (await getCollection('guides', (x) => x.data.locale === locale && x.data.key === GUIDE_KEYS[(GUIDE_KEYS.indexOf(key) + 1) % GUIDE_KEYS.length]))[0];
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const graph = [
+  { '@type': 'Article', headline: d.title, description: d.description, inLanguage: locale, url: abs(path), mainEntityOfPage: abs(path), datePublished: iso(d.published), dateModified: iso(d.updated), image: SITE.url + (d.image ? PHOTOS[d.image].src : `/brand/og-${locale}.png`), author: { '@id': orgId }, editor: person(locale), publisher: { '@id': orgId }, citation: d.sources.map((s) => s.url) },
+  breadcrumbs([['Voyavist', pagePath(locale, 'home')], [ui.nav.guides, pagePath(locale, 'guides')], [d.title, path]])
+];
+const [by, date] = [reviewed ? g.reviewed : g.editor, reviewed ? longDate(reviewed, locale) : ''];
+const [before, after] = by.replace('{date}', date).split('{name}');
+---
+<Layout locale={locale} title={n(d.seoTitle ?? d.title)} description={n(d.description)} type="article" graph={graph}
+  alternates={{ en: guidePath('en', key), fr: guidePath('fr', key) }}>
+  <article>
+    <header class="pad row">
+      <h1 style="max-width:18em;font-size:clamp(2rem,4.4vw,3.3rem)">{n(d.title)}</h1>
+      <p class="byline"><span>{before}<a href={pagePath(locale, 'editor')} rel="author">{EDITOR.name}</a>{after}</span><time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time></p>
+    </header>
+    {d.image && <figure class="photo"><img src={PHOTOS[d.image].src} alt={PHOTOS[d.image].alt[locale]} width="1200" height="675" /><figcaption><Credit id={d.image} locale={locale} /></figcaption></figure>}
+    <div class="article">
+      <div>
+        <div class="answer"><h2>{g.answer}</h2><p>{n(d.answer)}</p></div>
+        {d.tool === 'annual' && <AnnualTool locale={locale} />}
+        {d.tool === 'flight' && <FlightTool locale={locale} />}
+        <div class="prose" style="margin-top:36px"><Content /></div>
+        <footer class="end">
+          <h2>{g.sources}</h2>
+          <ul>{d.sources.map((s) => <li><a href={s.url}>{n(s.title)}</a></li>)}</ul>
+          <p>{g.general}</p>
+          <p>{g.mistake} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        </footer>
+      </div>
+      <aside><div>
+        <h2>{g.cta}</h2><p>{g.ctaText}</p>
+        <a class="btn" href={pagePath(locale, 'compare') + d.compare}>{g.ctaButton}</a>
+        <p style="margin-top:18px"><span class="small">{g.next}</span><br /><a href={guidePath(locale, next.data.key as GuideKey)}><b>{n(next.data.title)}</b></a></p>
+      </div></aside>
+    </div>
+  </article>
+</Layout>

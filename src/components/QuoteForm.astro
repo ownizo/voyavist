@@ -1,0 +1,58 @@
+---
+import { countries } from '../lib/countries';
+import { INTL, pagePath, type Locale } from '../routes';
+import { t } from '../ui';
+const { locale } = Astro.props as { locale: Locale };
+const f = t(locale).form;
+const list = countries(INTL[locale]);
+const config = JSON.stringify({ lang: locale, intl: INTL[locale], f });
+---
+<div id="quote" data-config={config} data-home={locale === 'fr' ? 'FR' : 'GB'}>
+  <form class="f" novalidate>
+    <div><label for="q-res">{f.residence}</label><select id="q-res">{list.map((c) => <option value={c.code}>{c.name}</option>)}</select></div>
+    <div>
+      <label for="q-dest">{f.destination}</label>
+      <ul class="chips" aria-live="polite"></ul>
+      <select id="q-dest"><option value="">{f.addDestination}</option>{list.map((c) => <option value={c.code}>{c.name}</option>)}</select>
+    </div>
+    <div class="two">
+      <div><label for="q-start">{f.start}</label><input id="q-start" type="date" /></div>
+      <div><label for="q-end">{f.end}</label><input id="q-end" type="date" /></div>
+    </div>
+    <fieldset><legend>{f.ages}</legend><div class="ages"></div><button type="button" class="link" data-add>{f.addTraveller}</button></fieldset>
+    <details>
+      <summary>{f.more}</summary>
+      <div>
+        <div><label for="q-type">{f.type}</label><select id="q-type">{Object.entries(f.types).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+        <label class="check"><input id="q-cancel" type="checkbox" /> {f.cancellation}</label>
+        <div data-cost hidden><label for="q-cost">{f.tripCost} (<span data-currency></span>)</label><input id="q-cost" type="number" min="1" inputmode="numeric" /></div>
+        <label class="check"><input id="q-sports" type="checkbox" /> {f.sports}</label>
+      </div>
+    </details>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn" type="submit">{f.submit}</button>
+    <p class="small">{f.privacy} <a href={pagePath(locale, 'privacy')}>{t(locale).footer.privacy}</a></p>
+  </form>
+  <div class="loading" role="status" hidden>{f.loading}</div>
+  <section data-results hidden tabindex="-1">
+    <div class="res-head"><p data-count></p><button type="button" class="link" data-edit>{f.edit}</button></div>
+    <p class="small" data-summary></p>
+    <p data-none hidden style="margin-top:14px">{f.noneText}</p>
+    <div data-sortbox style="margin-top:14px"><label for="q-sort" class="small">{f.sort}</label><select id="q-sort"><option value="position">{f.sortDefault}</option><option value="price">{f.sortPrice}</option><option value="medical">{f.sortMedical}</option></select></div>
+    <p class="error" role="alert" data-pay-error hidden></p>
+    <ol class="offers"></ol>
+    <button type="button" class="btn line" data-more hidden>{f.showMore}</button>
+  </section>
+  <dialog class="pay" aria-label={f.checkoutTitle}>
+    <header>
+      <div><strong>{f.checkoutTitle}</strong><span class="small">{f.checkoutNote}</span></div>
+      <div><a class="small" target="_blank" rel="noopener">{f.newTab}</a><button type="button" class="btn" data-close>{f.close}</button></div>
+    </header>
+    <iframe title={f.checkoutTitle} allow="payment *; clipboard-write"></iframe>
+  </dialog>
+</div>
+<script>
+  import { initQuote } from '../lib/quote-form';
+  const el = document.getElementById('quote');
+  if (el) initQuote(el);
+</script>

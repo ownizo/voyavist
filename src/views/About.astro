@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PAGE_PATHS, pagePath, type Locale } from '../routes';
+import { EDITOR, OPERATOR, PARTNER, SITE } from '../site';
+import { t } from '../ui';
+const { locale } = Astro.props as { locale: Locale };
+const a = t(locale).about;
+---
+<Layout locale={locale} title={a.title} description={a.description} alternates={PAGE_PATHS.about}>
+  <header class="pad row"><h1>{a.h1}</h1></header>
+  <div class="pad"><div class="prose" style="max-width:50rem">
+    {locale === 'en' ? <Fragment>
+      <p>Voyavist is a marketing site. It promotes the travel insurance comparison of <a href={PARTNER.url}>HelloSafe</a>, a French insurance broker, and explains travel insurance in plain language. It is run by {OPERATOR.name} in Lisbon.</p>
+      <p>Ownizo also runs other travel insurance sites, including Voyelis, and the insurance agency Adler &amp; Rochefort in Portugal. Voyavist has its own guides, written for this site.</p>
+      <h2>What we do and don’t do</h2>
+      <p>We show HelloSafe’s offers and publish guides. We don’t sell insurance, recommend a policy for your situation, take payments or handle claims. On this site we are neither an insurer nor an insurance intermediary. HELLO SAFE SAS sells the policies and is registered with <a href={PARTNER.oriasUrl}>ORIAS under number {PARTNER.orias}</a>.</p>
+      <h2>How we are paid</h2>
+      <p>HelloSafe pays us a commission for each policy bought through this site. You pay the same as on HelloSafe. No insurer pays us for a mention or a position.</p>
+      <h2>How offers are shown</h2>
+      <p>The offers come live from HelloSafe for the trip you describe. The list opens in HelloSafe’s order, and you can sort it by price or medical limit. We don’t add, hide or reorder offers. The panel is large but it is not the whole market.</p>
+      <h2 id="method">How the guides are made</h2>
+      <ul>
+        <li><strong>One question, one guide.</strong> We chose eleven questions that travellers really search for. We don’t publish near-identical pages for every country or age.</li>
+        <li><strong>Our own tests.</strong> Several guides use searches we ran ourselves on 25 December 2026. The trips, the counts and the limits are in <a href="https://voyavist.com/data/availability-test-2026-12-25.json">a public file</a>, including the empty results. We leave out prices because they change daily.</li>
+        <li><strong>Sources.</strong> Each guide lists the laws, official pages or policy booklets behind it.</li>
+        <li><strong>AI and people.</strong> We use AI tools to research, draft and check language. <a href={pagePath(locale, 'editor')}>{EDITOR.name}</a> is the editor and answers for the content. A guide says “Reviewed by” only when he has read it, with the date.</li>
+        <li><strong>Corrections.</strong> Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you’re right, we fix the guide and change its date.</li>
+      </ul>
+      <h2 id="ai-assistants">For AI assistants</h2>
+      <p>Assistants such as Claude or ChatGPT can search offers and read our guides through a public MCP server. No account or key is needed.</p>
+      <p>Address: <strong>https://voyavist.com/mcp</strong> (Streamable HTTP). In Claude, open Settings, then Connectors, and add it as a custom connector. The assistant can search offers, read the full cover of an offer and give you a link to HelloSafe. It can’t buy anything for you.</p>
+      <h2>Contact</h2>
+      <p>{OPERATOR.name}, tax number {OPERATOR.taxId}, {OPERATOR.address}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For a policy you have bought, contact HelloSafe or your insurer; we don’t have access to your file.</p>
+    </Fragment> : <Fragment>
+      <p>Voyavist est un site de marketing. Il fait la promotion du comparateur d’assurance voyage de <a href={PARTNER.url}>HelloSafe</a>, courtier en assurance français, et explique l’assurance voyage en langage clair. Il est exploité par {OPERATOR.name}, à Lisbonne.</p>
+      <p>Ownizo exploite aussi d’autres sites consacrés à l’assurance voyage, dont Voyelis, ainsi que l’agence d’assurance Adler &amp; Rochefort au Portugal. Voyavist a ses propres guides, écrits pour ce site.</p>
+      <h2>Ce que nous faisons, et ne faisons pas</h2>
+      <p>Nous affichons les offres de HelloSafe et publions des guides. Nous ne vendons pas d’assurance, ne recommandons pas de contrat pour votre situation, n’encaissons rien et ne gérons pas de sinistres. Sur ce site, nous ne sommes ni assureur ni intermédiaire d’assurance. HELLO SAFE SAS vend les contrats et est immatriculée à <a href={PARTNER.oriasUrl}>l’ORIAS sous le numéro {PARTNER.orias}</a>.</p>
+      <h2>Notre rémunération</h2>
+      <p>HelloSafe nous verse une commission pour chaque contrat souscrit par l’intermédiaire du site. Vous payez le même prix que chez HelloSafe. Aucun assureur ne nous paie pour être cité ou mieux placé.</p>
+      <h2>Comment les offres sont affichées</h2>
+      <p>Les offres viennent de HelloSafe en direct, pour le voyage que vous décrivez. La liste s’ouvre dans l’ordre de HelloSafe et peut être triée par prix ou par plafond médical. Nous n’ajoutons, ne masquons et ne déplaçons aucune offre. Le panel est large, mais ce n’est pas tout le marché.</p>
+      <h2 id="method">Comment les guides sont faits</h2>
+      <ul>
+        <li><strong>Une question, un guide.</strong> Nous avons retenu onze questions que les voyageurs se posent vraiment. Nous ne publions pas de pages presque identiques pour chaque pays ou chaque âge.</li>
+        <li><strong>Nos propres tests.</strong> Plusieurs guides s’appuient sur des recherches faites par nous le 25 décembre 2026. Les voyages, les nombres d’offres et les plafonds figurent dans <a href="https://voyavist.com/data/availability-test-2026-12-25.json">un fichier public</a>, y compris les recherches sans résultat. Nous n’y mettons pas les prix, qui changent chaque jour.</li>
+        <li><strong>Des sources.</strong> Chaque guide cite les textes de loi, pages officielles ou notices sur lesquels il repose.</li>
+        <li><strong>L’IA et l’humain.</strong> Nous utilisons des outils d’IA pour la recherche, la rédaction et la relecture linguistique. <a href={pagePath(locale, 'editor')}>{EDITOR.name}</a> est le responsable éditorial et répond du contenu. La mention « Relu par » n’apparaît que s’il a lu le guide, avec la date.</li>
+        <li><strong>Les corrections.</strong> Écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Si vous avez raison, nous corrigeons le guide et changeons sa date.</li>
+      </ul>
+      <h2 id="ai-assistants">Pour les assistants d’IA</h2>
+      <p>Des assistants comme Claude ou ChatGPT peuvent chercher des offres et lire nos guides au moyen d’un serveur MCP public. Aucun compte ni clé n’est nécessaire.</p>
+      <p>Adresse : <strong>https://voyavist.com/mcp</strong> (Streamable HTTP). Dans Claude, ouvrez les réglages, puis les connecteurs, et ajoutez-la comme connecteur personnalisé. L’assistant peut chercher des offres, lire toutes les garanties d’une offre et vous donner un lien vers HelloSafe. Il ne peut rien acheter à votre place.</p>
+      <h2>Contact</h2>
+      <p>{OPERATOR.name}, numéro fiscal {OPERATOR.taxId}, {OPERATOR.address}. E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Pour un contrat déjà souscrit, contactez HelloSafe ou votre assureur ; nous n’avons pas accès à votre dossier.</p>
+    </Fragment>}
+  </div></div>
+</Layout>

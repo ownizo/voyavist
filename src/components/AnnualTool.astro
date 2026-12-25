@@ -1,0 +1,53 @@
+---
+import { t } from '../ui';
+import { INTL, type Locale } from '../routes';
+const { locale } = Astro.props as { locale: Locale };
+const x = t(locale).tools.annual;
+---
+<section class="tool" id="annual-tool" data-t={JSON.stringify({ ...x, intl: INTL[locale] })}>
+  <h2>{x.title}</h2>
+  <form>
+    <div class="two">
+      <div><label for="a-price">{x.annual}</label><input id="a-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
+      <div><label for="a-max">{x.max}</label><input id="a-max" type="number" min="1" inputmode="numeric" value="31" /></div>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0"><legend class="sr">{x.trips}</legend><div data-trips style="display:grid;gap:10px"></div></fieldset>
+    <button type="button" class="link" style="justify-self:start" data-add>{x.add}</button>
+    <p class="out" aria-live="polite">{x.empty}</p>
+    <p class="small">{x.note}</p>
+  </form>
+</section>
+<script>
+  import { annualResult } from '../lib/tools';
+  const root = document.getElementById('annual-tool')!;
+  const x = JSON.parse(root.dataset.t!);
+  const trips = root.querySelector<HTMLElement>('[data-trips]')!;
+  const out = root.querySelector<HTMLElement>('.out')!;
+  const num = (i: HTMLInputElement) => (i.value === '' ? NaN : Number(i.value));
+  let id = 0;
+  function add() {
+    const row = document.createElement('div');
+    row.className = 'trip';
+    for (const [label, name] of [[x.price, 'price'], [x.days, 'days']]) {
+      const box = document.createElement('div');
+      const input = Object.assign(document.createElement('input'), { type: 'number', min: '0', name, id: `trip-${++id}`, inputMode: 'decimal' });
+      box.append(Object.assign(document.createElement('label'), { textContent: label, htmlFor: input.id }), input);
+      row.append(box);
+    }
+    const del = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', onclick: () => { row.remove(); draw(); } });
+    del.setAttribute('aria-label', x.remove);
+    row.append(del);
+    trips.append(row);
+  }
+  function draw() {
+    const list = [...trips.children].map((r) => ({ price: num(r.querySelector('[name=price]')!), days: num(r.querySelector('[name=days]')!) }));
+    const r = annualResult(num(root.querySelector('#a-price')!), num(root.querySelector('#a-max')!), list);
+    if (!r) return (out.textContent = x.empty);
+    const a = new Intl.NumberFormat(x.intl, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(r.saving));
+    out.textContent = (r.saving > 0 ? x.annualWins : r.saving < 0 ? x.singleWins : x.equal).replace('{a}', a) + (r.tooLong ? ' ' + x.tooLong.replace('{n}', String(r.tooLong)) : '');
+  }
+  add(); add(); add();
+  root.querySelector<HTMLButtonElement>('[data-add]')!.onclick = add;
+  root.addEventListener('input', draw);
+  root.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
+</script>

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "voyavist": { "type": "http", "url": "https://voyavist.com/mcp" }
+  }
+}

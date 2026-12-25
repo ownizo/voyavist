@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import { LOCALES, pagePath, type Locale } from '../routes';
+import { t } from '../ui';
+import { OPERATOR, SITE } from '../site';
+import { abs, organization } from '../lib/seo';
+
+interface Props { locale: Locale; title: string; description: string; alternates?: Record<Locale, string>; graph?: object[]; type?: string; noindex?: boolean }
+const { locale, title, description, alternates, graph = [], type = 'website', noindex } = Astro.props;
+const ui = t(locale);
+const path = alternates?.[locale] ?? '/404';
+const other: Locale = locale === 'en' ? 'fr' : 'en';
+const otherPath = alternates?.[other] ?? pagePath(other, 'home');
+const links = [['compare', ui.nav.compare], ['guides', ui.nav.guides], ['about', ui.nav.about]] as const;
+const current = (p: string) => (path === p || (p === pagePath(locale, 'guides') && path.startsWith(p + '/')) ? 'page' : undefined);
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, ...graph] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(path)} />}
+    {alternates && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(alternates[l])} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:image" content={`${SITE.url}/brand/og-${locale}.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline type="application/ld+json" set:html={ld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <p class="notice">{ui.notice}</p>
+    <div class="rails"><div class="frame">
+      <header class="head row">
+        <a class="logo" href={pagePath(locale, 'home')}><img src="/brand/logo.svg" alt="Voyavist" width="299" height="64" /></a>
+        <nav aria-label={ui.nav.menu}>
+          {links.map(([k, label]) => <a href={pagePath(locale, k)} aria-current={current(pagePath(locale, k))}>{label}</a>)}
+          <a href={otherPath} lang={other} hreflang={other}>{t(other).langName}</a>
+        </nav>
+        <details class="menu">
+          <summary>{ui.nav.menu}</summary>
+          <nav aria-label={ui.nav.menu}>
+            {links.map(([k, label]) => <a href={pagePath(locale, k)}>{label}</a>)}
+            <a href={otherPath} lang={other} hreflang={other}>{t(other).langName}</a>
+          </nav>
+        </details>
+      </header>
+      <main id="main"><slot /></main>
+    </div></div>
+    <footer class="foot"><div>
+      <div>
+        <p>{ui.footer.sold}</p>
+        <p>{ui.footer.run} {OPERATOR.name}, {ui.footer.tax} {OPERATOR.taxId}, {OPERATOR.address}.</p>
+      </div>
+      <nav aria-label="Footer">
+        {links.map(([k, label]) => <a href={pagePath(locale, k)}>{label}</a>)}
+        <a href={pagePath(locale, 'editor')}>{ui.footer.editor}</a>
+        <a href={pagePath(locale, 'terms')}>{ui.footer.terms}</a>
+        <a href={pagePath(locale, 'privacy')}>{ui.footer.privacy}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </nav>
+    </div></footer>
+  </body>
+</html>

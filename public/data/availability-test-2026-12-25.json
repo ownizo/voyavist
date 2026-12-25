@@ -1,0 +1,16 @@
+{
+  "collected_on": "2026-12-25",
+  "method": "One live HelloSafe search per row. Counts are the offers returned with a price. Premiums are left out on purpose: they change daily and may not be republished.",
+  "tests": [
+    { "id": "us-age", "trip": "2 weeks in the United States, 5-18 April 2027, one traveller, no cancellation cover",
+      "residence_FR": { "40": 13, "66": 8, "76": 3, "86": 2 }, "residence_GB": { "40": 5, "66": 2, "76": 1, "86": 0 },
+      "medical_limits_eur_FR": { "40": [300000,150000,80000,300000,250000,500000,300000,500000,500000,500000,300000,600000,300000], "76": [300000,500000,300000], "86": [300000,500000] } },
+    { "id": "us-cancellation", "trip": "Same trip, FR resident aged 40, trip cost EUR 3,000, cancellation cover requested", "offers": 7 },
+    { "id": "annual", "trip": "Annual policy from 1 February 2027, Spain and United States, FR resident", "offers": { "40": 3, "76": 2 }, "medical_limits_eur": { "40": [500000,500000,1000000], "76": [500000,500000] } },
+    { "id": "ski-italy", "trip": "13-20 February 2027, Italy, FR resident aged 40, sports cover requested", "offers": 4, "medical_limits_eur": [300000,300000,500000,300000] },
+    { "id": "australia-holiday", "trip": "5-25 April 2027, Australia, FR resident aged 40", "offers": 13 },
+    { "id": "australia-whv", "trip": "Working holiday, 5 April 2027 to 3 April 2028, Australia, FR resident aged 27", "offers": 3, "medical_limits": ["EUR 200000", "actual costs", "EUR 200000"] },
+    { "id": "turkey", "trip": "5-14 April 2027, Turkey, FR resident aged 40", "offers": 13, "medical_limits_eur_range": [80000, 600000] },
+    { "id": "schengen", "trip": "Schengen visa, 5-18 April 2027, France and Italy, resident of India aged 35", "offers": 4, "medical_limits_eur": [30000,80000,30000,30000], "excess_eur": [80,80,0,0] }
+  ]
+}

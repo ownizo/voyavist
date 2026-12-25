@@ -1,0 +1,33 @@
+---
+import { t } from '../ui';
+import type { Locale } from '../routes';
+const { locale } = Astro.props as { locale: Locale };
+const x = t(locale).tools.flight;
+const place = [['eu', x.eu], ['other', x.other]];
+const fields: [string, string, string[][]][] = [
+  ['from', x.from, place], ['to', x.to, place], ['carrier', x.carrier, place],
+  ['what', x.what, [['late', x.late], ['short', x.short], ['cancelled', x.cancelled]]],
+  ['distance', x.distance, [['1', x.d1], ['2', x.d2], ['3', x.d3]]],
+  ['cause', x.cause, [['normal', x.c1], ['extraordinary', x.c2]]]
+];
+---
+<section class="tool" id="flight-tool" data-t={JSON.stringify(x)}>
+  <h2>{x.title}</h2>
+  <form>
+    <div class="two">{fields.map(([name, label, opts]) => <div><label for={`fl-${name}`}>{label}</label><select id={`fl-${name}`} name={name}>{opts.map(([v, o]) => <option value={v}>{o}</option>)}</select></div>)}</div>
+    <button class="btn" style="justify-self:start">{x.check}</button>
+    <p class="out" aria-live="polite"></p>
+    <p class="small">{x.note}</p>
+  </form>
+</section>
+<script>
+  import { flightResult } from '../lib/tools';
+  const root = document.getElementById('flight-tool')!;
+  const x = JSON.parse(root.dataset.t!);
+  const form = root.querySelector('form')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = flightResult(Object.fromEntries(new FormData(form)) as any);
+    root.querySelector('.out')!.textContent = !r.applies ? x.no : r.amount ? x.yes.replace('{a}', document.documentElement.lang === 'fr' ? `${r.amount}\u00a0€` : `€${r.amount}`) : x.care;
+  });
+</script>

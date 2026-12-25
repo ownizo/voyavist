@@ -1,0 +1,8 @@
+---
+import { PHOTOS } from '../data/photos';
+import { t } from '../ui';
+import type { Locale } from '../routes';
+const { id, locale } = Astro.props as { id: string; locale: Locale };
+const p = PHOTOS[id];
+---
+<span class="credit">{t(locale).guide.credit} <a href={p.url}>{p.credit}</a>, <a href={p.licenceUrl}>{p.licence}</a></span>

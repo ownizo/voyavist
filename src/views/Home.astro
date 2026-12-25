@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import GuideList from '../components/GuideList.astro';
+import Credit from '../components/Credit.astro';
+import { getCollection } from 'astro:content';
+import { GUIDE_KEYS, PAGE_PATHS, guidePath, pagePath, type GuideKey, type Locale } from '../routes';
+import { PHOTOS } from '../data/photos';
+import data from '../../public/data/availability-test-2026-12-25.json';
+import { t } from '../ui';
+import { SITE } from '../site';
+const { locale } = Astro.props as { locale: Locale };
+const ui = t(locale); const h = ui.home;
+const test = Object.entries(data.tests[0].residence_FR as Record<string, number>);
+const first: GuideKey[] = ['after-65', 'schengen', 'card', 'abroad', 'cancellation'];
+const all = await getCollection('guides', (g) => g.data.locale === locale);
+const guides = first.map((k) => all.find((g) => g.data.key === k)!);
+const graph = [{ '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, inLanguage: ['en', 'fr'], publisher: { '@id': `${SITE.url}/#organization` } }];
+---
+<Layout locale={locale} title={h.title} description={h.description} alternates={PAGE_PATHS.home} graph={graph}>
+  <section class="hero row">
+    <div class="hero-left">
+      <div class="hero-copy"><h1>{h.h1}</h1><p>{h.lead}</p></div>
+      <div class="hero-photo"><img src={PHOTOS.cappadocia.src} alt={PHOTOS.cappadocia.alt[locale]} width="1200" height="675" fetchpriority="high" /><Credit id="cappadocia" locale={locale} /></div>
+    </div>
+    <div class="hero-form"><h2>{h.formTitle}</h2><QuoteForm locale={locale} /></div>
+  </section>
+  <section class="test row">
+    <div class="test-copy pad"><h2>{h.testTitle}</h2><p>{h.testText}</p><a href={guidePath(locale, 'after-65')}><b>{h.testLink}</b></a></div>
+    <div class="pad">
+      <dl class="bars">{test.map(([age, n]) => <div><dt>{h.testAge.replace('{n}', age)}</dt><dd><i style={`--n:${n}`}></i><b>{n} <small>{h.testUnit}</small></b></dd></div>)}</dl>
+      <p class="small" style="margin-top:22px">{h.testNote}</p>
+    </div>
+  </section>
+  <section class="row">
+    <div class="pad" style="padding-bottom:28px"><h2>{h.howTitle}</h2></div>
+    <div class="three" style="border-top:1px solid">{h.how.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>
+  </section>
+  <section class="row">
+    <div class="pad" style="padding-bottom:32px"><h2>{h.guidesTitle}</h2><p class="lead">{h.guidesText}</p></div>
+    <GuideList guides={guides} locale={locale} />
+    <div style="padding:26px var(--gutter);border-top:1px solid"><a class="btn line" href={pagePath(locale, 'guides')}>{h.allGuides}</a></div>
+  </section>
+  <p class="pad" style="padding-block:28px">{h.paid}</p>
+</Layout>

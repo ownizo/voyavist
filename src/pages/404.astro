@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pagePath } from '../routes';
+import { t } from '../ui';
+const [e, f] = [t('en'), t('fr')];
+---
+<Layout locale="en" title={`${e.notFound.title} | Voyavist`} description={e.notFound.text} noindex>
+  <section class="pad row"><h1>{e.notFound.title}</h1><p class="lead">{e.notFound.text}</p><p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href={pagePath('en', 'compare')}>{e.nav.quote}</a><a class="btn line" href={pagePath('en', 'guides')}>{e.nav.guides}</a></p></section>
+  <section class="pad" lang="fr"><h2>{f.notFound.title}</h2><p class="lead">{f.notFound.text}</p><p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href={pagePath('fr', 'compare')}>{f.nav.quote}</a><a class="btn line" href={pagePath('fr', 'guides')}>{f.nav.guides}</a></p></section>
+</Layout>

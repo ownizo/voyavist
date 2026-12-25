@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { LOCALES, PAGE_PATHS, guidePath, type GuideKey, type Locale, type PageKey } from '../routes';
+import Home from '../views/Home.astro';
+import Compare from '../views/Compare.astro';
+import Guides from '../views/Guides.astro';
+import Guide from '../views/Guide.astro';
+import About from '../views/About.astro';
+import Editor from '../views/Editor.astro';
+import Legal from '../views/Legal.astro';
+
+export async function getStaticPaths() {
+  const param = (p: string) => ({ path: p.slice(1) || undefined });
+  const pages = (Object.keys(PAGE_PATHS) as PageKey[]).flatMap((page) => LOCALES.map((locale) => ({ params: param(PAGE_PATHS[page][locale]), props: { page, locale, entry: null as any } })));
+  const guides = (await getCollection('guides')).map((entry) => ({ params: param(guidePath(entry.data.locale, entry.data.key as GuideKey)), props: { page: 'guide' as const, locale: entry.data.locale as Locale, entry } }));
+  return [...pages, ...guides];
+}
+const { page, locale, entry } = Astro.props;
+---
+{page === 'home' && <Home locale={locale} />}
+{page === 'compare' && <Compare locale={locale} />}
+{page === 'guides' && <Guides locale={locale} />}
+{page === 'about' && <About locale={locale} />}
+{page === 'editor' && <Editor locale={locale} />}
+{(page === 'terms' || page === 'privacy') && <Legal locale={locale} page={page} />}
+{page === 'guide' && <Guide locale={locale} entry={entry} />}

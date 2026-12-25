@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { guidePath, type GuideKey, type Locale } from '../routes';
+import { typo } from '../lib/links';
+const { guides, locale } = Astro.props as { guides: CollectionEntry<'guides'>[]; locale: Locale };
+const n = (s: string) => typo(s, locale);
+---
+<ul class="guides">
+  {guides.map((g) => <li><a href={guidePath(locale, g.data.key as GuideKey)}><strong>{n(g.data.title)}</strong><span>{n(g.data.description)}</span></a></li>)}
+</ul>
