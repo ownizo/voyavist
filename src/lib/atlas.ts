@@ -19,7 +19,7 @@ export const signRequest = (secret: string, ts: string, method: string, pathname
   'v2=' + createHmac('sha256', secret).update(`${ts}.${method}.${pathname}.${body}`).digest('hex');
 
 export async function atlasPost<T = any>(pathname: string, payload: unknown, timeoutMs = 25_000): Promise<T> {
-  const keyId = env('ATLAS_KEY_ID');
+  const keyId = env('ATLAS_KEY_ID') ?? env('ATLAS_API_KEY'); // both names are accepted
   const secret = env('ATLAS_SIGNING_SECRET');
   if (!keyId || !secret) throw new AtlasError(503, 'NOT_CONFIGURED');
   const body = JSON.stringify(payload); // the bytes sent are the bytes signed
