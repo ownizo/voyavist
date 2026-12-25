@@ -12,8 +12,8 @@ test('every guide exists once per language, with the right key', () => {
   for (const l of LOCALES) assert.equal(readdirSync(`src/content/guides/${l}`).length, GUIDE_KEYS.length);
   for (const { l, k, text } of files) assert.match(text, new RegExp(`locale: ${l}\\nkey: ${k}\\n`));
 });
-test('the editorial queue sets the ceiling: 45 new topics after the first 11', () => {
-  assert.ok(GUIDE_KEYS.length <= 11 + 45);
+test('the editorial plan sets the ceiling: 13 new topics after the first 11', () => {
+  assert.ok(GUIDE_KEYS.length <= 11 + 13);
 });
 test('no guide is a template of another: headings and wording differ', () => {
   const norm = (t: string) => t.toLowerCase().replace(/\(guide:[^)]*\)|https?:\S+/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ');

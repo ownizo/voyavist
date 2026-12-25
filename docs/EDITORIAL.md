@@ -1,11 +1,11 @@
-# Publicação de dois em dois dias
+# Publicação semanal
 
-Um tema por execução: um guia em inglês e o equivalente em francês. A fila está em `docs/editorial-queue.json`. Começou a 25/12/2026 e termina a 25/03/2027.
+Um tema por execução: um guia em inglês e o equivalente em francês. A fila está em `docs/editorial-queue.json`. Começou a 25/12/2026 e termina a 25/03/2027: um tema por semana, à sexta-feira, cerca de 13 temas no total. Os restantes ficam em reserva.
 
 ## Passos
 
 1. `git pull`. Ler este ficheiro, a fila e dois guias existentes de cada língua (para o tom, não para copiar).
-2. Parar sem publicar se: hoje é depois de `last_day`; não há temas `todo`; ou o último tema publicado tem menos de 2 dias.
+2. Parar sem publicar se: hoje é depois de `last_day`; não há temas `todo`; ou o último tema publicado tem menos de 6 dias.
 3. Escolher o primeiro tema `todo`. Trocar a ordem só por atualidade (uma regra que acaba de mudar), e dizer porquê no resumo.
 4. Pesquisar. Fontes primárias primeiro: governos, leis, seguradoras (condições gerais), provedores do cliente, hospitais. Abrir cada página citada e confirmar cada número, data e regra. No mínimo 3 fontes abertas; nada de factos de memória.
 5. Encontrar o que é próprio deste guia: um documento lido e explicado, uma comparação de cláusulas reais, um teste nosso com data, uma tabela que não existe noutro sítio. **Sem isto, não publicar**: marcar o tema `skipped` com o motivo, passar ao seguinte e, se também falhar, terminar a execução sem publicar.
