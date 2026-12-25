@@ -8,9 +8,9 @@ const { locale } = Astro.props as { locale: Locale };
 const e = t(locale).editorPage;
 ---
 <Layout locale={locale} title={e.title} description={e.description} alternates={PAGE_PATHS.editor} graph={[{ '@type': 'ProfilePage', mainEntity: person(locale) }]}>
-  <section class="editor row">
+  <section class="editor pad">
     <picture><source srcset={EDITOR.photoWebp} type="image/webp" /><img src={EDITOR.photo} alt={EDITOR.name} width="640" height="853" /></picture>
-    <div class="pad"><h1>{EDITOR.name}</h1>
+    <div><h1>{EDITOR.name}</h1>
       <div class="prose" style="margin-top:26px">
         {locale === 'en' ? <Fragment>
           <p><strong>Editor of Voyavist. Founder &amp; Managing Director of Adler &amp; Rochefort.</strong></p>

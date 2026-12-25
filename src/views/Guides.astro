@@ -9,6 +9,6 @@ const g = t(locale).guides;
 const all = (await getCollection('guides', (x) => x.data.locale === locale)).sort((a, b) => GUIDE_KEYS.indexOf(a.data.key as GuideKey) - GUIDE_KEYS.indexOf(b.data.key as GuideKey));
 ---
 <Layout locale={locale} title={g.title} description={g.description} alternates={PAGE_PATHS.guides}>
-  <section class="pad row"><h1>{g.h1}</h1><p class="lead">{g.lead}</p></section>
-  {Object.entries(g.groups).map(([key, label]) => <section class="row"><h2 style="padding:44px var(--gutter) 22px">{label}</h2><GuideList locale={locale} guides={all.filter((x) => x.data.group === key)} /></section>)}
+  <section class="sea pad"><h1>{g.h1}</h1><p class="lead">{g.lead}</p></section>
+  {Object.entries(g.groups).map(([key, label]) => <section style="padding:44px var(--gutter) 12px"><h2 style="margin-bottom:22px">{label}</h2><GuideList locale={locale} guides={all.filter((x) => x.data.group === key)} /></section>)}
 </Layout>

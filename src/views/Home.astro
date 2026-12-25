@@ -18,28 +18,41 @@ const guides = first.map((k) => all.find((g) => g.data.key === k)!);
 const graph = [{ '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, inLanguage: ['en', 'fr'], publisher: { '@id': `${SITE.url}/#organization` } }];
 ---
 <Layout locale={locale} title={h.title} description={h.description} alternates={PAGE_PATHS.home} graph={graph}>
-  <section class="hero row">
-    <div class="hero-left">
-      <div class="hero-copy"><h1>{h.h1}</h1><p>{h.lead}</p></div>
-      <div class="hero-photo"><img src={PHOTOS.cappadocia.src} alt={PHOTOS.cappadocia.alt[locale]} width="1200" height="675" fetchpriority="high" /><Credit id="cappadocia" locale={locale} /></div>
+  <section class="hero">
+    <svg class="chart" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="deep" d="M880 620C840 500 930 430 1040 390S1200 210 1330 190 1440 120 1440 120V620Z" />
+      <path d="M760 620C710 470 830 380 960 330S1130 140 1270 110 1400 30 1440 10" />
+      <path d="M640 620C580 440 730 330 880 270S1060 80 1190 40 1280 0 1290 -20" />
+      <path d="M500 620C430 420 610 280 790 210S980 40 1060 -20" />
+      <path d="M340 620C270 400 470 240 680 150S880 20 920 -20" />
+      <path d="M160 620C90 380 320 200 560 100S740 10 770 -20" />
+      <path d="M-20 560C-40 330 160 150 420 60S600 0 620 -20" />
+    </svg>
+    <div class="hero-top">
+      <div><h1>{h.h1}</h1><p>{h.lead}</p></div>
+      <figure class="porthole">
+        <svg class="course" viewBox="0 0 330 150" aria-hidden="true"><circle cx="9" cy="138" r="8" /><path d="M20 134C120 96 170 126 226 78S290 22 330 14" /></svg>
+        <img src={PHOTOS.cappadocia.src} alt={PHOTOS.cappadocia.alt[locale]} width="1200" height="675" fetchpriority="high" />
+        <figcaption><Credit id="cappadocia" locale={locale} /></figcaption>
+      </figure>
     </div>
-    <div class="hero-form"><h2>{h.formTitle}</h2><QuoteForm locale={locale} /></div>
+    <div class="quote-card"><h2>{h.formTitle}</h2><QuoteForm locale={locale} /></div>
   </section>
-  <section class="test row">
-    <div class="test-copy pad"><h2>{h.testTitle}</h2><p>{h.testText}</p><a href={guidePath(locale, 'after-65')}><b>{h.testLink}</b></a></div>
-    <div class="pad">
-      <dl class="bars">{test.map(([age, n]) => <div><dt>{h.testAge.replace('{n}', age)}</dt><dd><i style={`--n:${n}`}></i><b>{n} <small>{h.testUnit}</small></b></dd></div>)}</dl>
+  <section class="test pad">
+    <div class="test-copy"><h2>{h.testTitle}</h2><p>{h.testText}</p><a href={guidePath(locale, 'after-65')}><b>{h.testLink}</b></a></div>
+    <div>
+      <dl class="dots">{test.map(([age, n]) => <div><dt>{h.testAge.replace('{n}', age)}</dt><dd><span aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i class:list={{ on: i < n }}></i>)}</span><b>{n} {h.testUnit}</b></dd></div>)}</dl>
       <p class="small" style="margin-top:22px">{h.testNote}</p>
     </div>
   </section>
-  <section class="row">
-    <div class="pad" style="padding-bottom:28px"><h2>{h.howTitle}</h2></div>
-    <div class="three" style="border-top:1px solid">{h.how.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>
+  <section class="land pad">
+    <h2>{h.howTitle}</h2>
+    <div class="three">{h.how.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>
+    <p style="margin-top:36px;font-weight:500">{h.paid}</p>
   </section>
-  <section class="row">
-    <div class="pad" style="padding-bottom:32px"><h2>{h.guidesTitle}</h2><p class="lead">{h.guidesText}</p></div>
+  <section class="pad">
+    <h2>{h.guidesTitle}</h2><p class="lead" style="margin-bottom:32px">{h.guidesText}</p>
     <GuideList guides={guides} locale={locale} />
-    <div style="padding:26px var(--gutter);border-top:1px solid"><a class="btn line" href={pagePath(locale, 'guides')}>{h.allGuides}</a></div>
+    <p style="margin-top:20px"><a class="btn line" href={pagePath(locale, 'guides')}>{h.allGuides}</a></p>
   </section>
-  <p class="pad" style="padding-block:28px">{h.paid}</p>
 </Layout>

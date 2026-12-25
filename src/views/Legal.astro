@@ -10,6 +10,6 @@ const entry = (await getEntry('legal', `${locale}/${page}`))!;
 const { Content } = await render(entry);
 ---
 <Layout locale={locale} title={`${entry.data.title} | Voyavist`} description={entry.data.description} alternates={PAGE_PATHS[page]}>
-  <header class="pad row"><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">{entry.data.title}</h1><p class="byline">{t(locale).guide.updated.replace('{date}', longDate(LEGAL_UPDATED, locale))}</p></header>
+  <header class="sea pad"><h1 style="font-size:clamp(2rem,4.4vw,3.2rem)">{entry.data.title}</h1><p class="byline">{t(locale).guide.updated.replace('{date}', longDate(LEGAL_UPDATED, locale))}</p></header>
   <div class="pad"><div class="prose" style="max-width:54rem"><Content /></div></div>
 </Layout>

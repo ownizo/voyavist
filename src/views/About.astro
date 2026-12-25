@@ -7,7 +7,7 @@ const { locale } = Astro.props as { locale: Locale };
 const a = t(locale).about;
 ---
 <Layout locale={locale} title={a.title} description={a.description} alternates={PAGE_PATHS.about}>
-  <header class="pad row"><h1>{a.h1}</h1></header>
+  <header class="sea pad"><h1>{a.h1}</h1></header>
   <div class="pad"><div class="prose" style="max-width:50rem">
     {locale === 'en' ? <Fragment>
       <p>Voyavist is a marketing site. It promotes the travel insurance comparison of <a href={PARTNER.url}>HelloSafe</a>, a French insurance broker, and explains travel insurance in plain language. It is run by {OPERATOR.name} in Lisbon.</p>

@@ -29,8 +29,8 @@ const [before, after] = by.replace('{date}', date).split('{name}');
 <Layout locale={locale} title={n(d.seoTitle ?? d.title)} description={n(d.description)} type="article" graph={graph}
   alternates={{ en: guidePath('en', key), fr: guidePath('fr', key) }}>
   <article>
-    <header class="pad row">
-      <h1 style="max-width:18em;font-size:clamp(2rem,4.4vw,3.3rem)">{n(d.title)}</h1>
+    <header class="sea pad">
+      <h1 style="max-width:18em;font-size:clamp(1.9rem,3.8vw,2.9rem)">{n(d.title)}</h1>
       <p class="byline"><span>{before}<a href={pagePath(locale, 'editor')} rel="author">{EDITOR.name}</a>{after}</span><time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time></p>
     </header>
     {d.image && <figure class="photo"><img src={PHOTOS[d.image].src} alt={PHOTOS[d.image].alt[locale]} width="1200" height="675" /><figcaption><Credit id={d.image} locale={locale} /></figcaption></figure>}

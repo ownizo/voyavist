@@ -7,9 +7,6 @@ const { locale } = Astro.props as { locale: Locale };
 const c = t(locale).compare;
 ---
 <Layout locale={locale} title={c.title} description={c.description} alternates={PAGE_PATHS.compare}>
-  <section class="pad row" style="padding-bottom:36px"><h1>{c.h1}</h1><p class="lead">{c.lead}</p></section>
-  <section class="hero">
-    <div class="pad"><div style="max-width:620px"><QuoteForm locale={locale} /></div></div>
-    <div class="hero-form"><h2>{c.readTitle}</h2><dl style="margin:0;display:grid;gap:16px">{c.read.map(([a, b]) => <div><dt style="font-weight:700">{a}</dt><dd style="margin:0">{b}</dd></div>)}</dl><p class="small" style="margin-top:22px">{c.limit}</p></div>
-  </section>
+  <section class="sea pad"><h1>{c.h1}</h1><p class="lead" style="margin-bottom:32px">{c.lead}</p><div class="quote-card"><QuoteForm locale={locale} /></div></section>
+  <section class="pad"><h2>{c.readTitle}</h2><dl class="read">{c.read.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="small">{c.limit}</p></section>
 </Layout>
