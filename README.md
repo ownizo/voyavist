@@ -18,7 +18,7 @@ Um guia só mostra "Reviewed by Hugo Gonçalves" depois de ter data em `src/data
 
 ## Regras editoriais
 
-- Uma pergunta, um guia. Os testes falham acima de 40 páginas, com parágrafos repetidos ou links internos partidos.
+- Uma pergunta, um guia. Os testes falham com mais de 56 guias por língua, com textos ou títulos repetidos entre guias, ou com links internos partidos. A publicação de dois em dois dias está descrita em `docs/EDITORIAL.md`.
 - Cada guia novo precisa de algo próprio (um teste, uma ferramenta, a leitura de um documento) e de pelo menos duas fontes.
 - Não copiar textos do Voyelis, Disordia ou Viagem Garantida, nem criar redirecionamentos entre os sites.
 - Não publicar prémios da HelloSafe nos guias. Contagens e limites sim, com data (`public/data/`).

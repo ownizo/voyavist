@@ -12,8 +12,29 @@ test('every guide exists once per language, with the right key', () => {
   for (const l of LOCALES) assert.equal(readdirSync(`src/content/guides/${l}`).length, GUIDE_KEYS.length);
   for (const { l, k, text } of files) assert.match(text, new RegExp(`locale: ${l}\\nkey: ${k}\\n`));
 });
-test('the site stays small: 40 pages at most', () => {
-  assert.ok((Object.keys(PAGE_PATHS).length + GUIDE_KEYS.length) * LOCALES.length <= 40);
+test('the editorial queue sets the ceiling: 45 new topics after the first 11', () => {
+  assert.ok(GUIDE_KEYS.length <= 11 + 45);
+});
+test('no guide is a template of another: headings and wording differ', () => {
+  const norm = (t: string) => t.toLowerCase().replace(/\(guide:[^)]*\)|https?:\S+/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ');
+  for (const lang of LOCALES) {
+    const own = files.filter((f) => f.l === lang).map((f) => {
+      const w = norm(body(f.text));
+      return { k: f.k, heads: [...body(f.text).matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim().toLowerCase()), grams: new Set(w.slice(0, -5).map((_, i) => w.slice(i, i + 6).join(' '))) };
+    });
+    own.forEach((a, i) => own.slice(i + 1).forEach((b) => {
+      const same = a.heads.filter((h) => b.heads.includes(h));
+      assert.ok(same.length <= 1, `${lang}: ${a.k} and ${b.k} share headings: ${same.join(' / ')}`);
+      const share = [...a.grams].filter((g) => b.grams.has(g)).length / Math.min(a.grams.size, b.grams.size);
+      assert.ok(share < 0.04, `${lang}: ${a.k} and ${b.k} share ${(share * 100).toFixed(1)}% of their wording`);
+    }));
+  }
+});
+test('dates are real and not in the future', () => {
+  for (const { l, k, text } of files) {
+    const [p, u] = ['published', 'updated'].map((f) => text.match(new RegExp(`^${f}: (\\d{4}-\\d{2}-\\d{2})$`, 'm'))![1]);
+    assert.ok(p <= u && Date.parse(u) <= Date.now(), `${l}/${k}`);
+  }
 });
 test('internal links resolve', () => {
   for (const { l, text } of files) for (const m of text.matchAll(/\]\(((?:guide|page):[^)]+)\)/g)) assert.doesNotThrow(() => resolveHref(m[1], l));

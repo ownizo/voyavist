@@ -1,0 +1,368 @@
+{
+ "cadence": "one topic (EN + FR) every two days",
+ "first": "2026-12-25",
+ "last_day": "2027-03-25",
+ "topics": [
+  {
+   "key": "two-policies",
+   "question": "Two policies for one trip: which one pays?",
+   "group": "policy",
+   "voyelis_impressions": 459,
+   "angle": "Ombudsman decisions; article L121-4",
+   "status": "published",
+   "date": "2026-12-25"
+  },
+  {
+   "key": "pregnancy",
+   "question": "Pregnancy: the week when flying and cover stop",
+   "group": "policy",
+   "voyelis_impressions": 504,
+   "angle": "Compare the week limits in real policy wordings and airline rules; birth abroad and the newborn.",
+   "status": "todo"
+  },
+  {
+   "key": "brazil",
+   "question": "Brazil: free public hospitals (SUS) and why visitors still insure",
+   "group": "place",
+   "voyelis_impressions": 722,
+   "angle": "SUS access for foreigners, yellow fever, what private care costs, entry rules.",
+   "status": "todo"
+  },
+  {
+   "key": "long-trip",
+   "question": "Three months or more on the road: why ordinary policies stop",
+   "group": "policy",
+   "voyelis_impressions": 710,
+   "angle": "Maximum trip length, return-home clauses, long-stay policy or international health cover. Covers backpackers too.",
+   "status": "todo"
+  },
+  {
+   "key": "covid-illness",
+   "question": "Falling ill just before you go, Covid included",
+   "group": "problem",
+   "voyelis_impressions": 627,
+   "angle": "What counts as proof, medical certificate timing, testing, isolation. Not a Covid history.",
+   "status": "todo"
+  },
+  {
+   "key": "adventure-sports",
+   "question": "Which activities are covered as standard, and which need an add-on",
+   "group": "policy",
+   "voyelis_impressions": 782,
+   "angle": "Read real activity lists from several policies; altitude and depth limits. Do not repeat the ski guide.",
+   "status": "todo"
+  },
+  {
+   "key": "us-citizens-europe",
+   "question": "Americans in Europe: is travel insurance required?",
+   "group": "who",
+   "voyelis_impressions": 765,
+   "angle": "Visa-free stays, Medicare abroad, ETIAS status on the day of writing, long-stay visas.",
+   "status": "todo"
+  },
+  {
+   "key": "south-africa",
+   "question": "South Africa: private hospitals and proof of payment",
+   "group": "place",
+   "voyelis_impressions": 578,
+   "angle": "Payment before treatment, safari distances and evacuation, driving.",
+   "status": "todo"
+  },
+  {
+   "key": "singapore",
+   "question": "Singapore: a short stopover with a large hospital bill",
+   "group": "place",
+   "voyelis_impressions": 561,
+   "angle": "Published hospital fee data, entry health declaration, medicines rules.",
+   "status": "todo"
+  },
+  {
+   "key": "scooter-indonesia",
+   "question": "Riding a scooter in Bali: licence, helmet and refused claims",
+   "group": "place",
+   "voyelis_impressions": 674,
+   "angle": "International permit category, engine size clauses, alcohol. One guide for Indonesia and Bali.",
+   "status": "todo"
+  },
+  {
+   "key": "students",
+   "question": "A semester abroad: what the university asks for",
+   "group": "who",
+   "voyelis_impressions": 596,
+   "angle": "Certificate wording, Erasmus, US waiver rules, French students and CVEC/CFE.",
+   "status": "todo"
+  },
+  {
+   "key": "visit-france",
+   "question": "Visiting France: what a non-resident pays at the doctor and hospital",
+   "group": "place",
+   "voyelis_impressions": 558,
+   "angle": "Official tariffs, who has EHIC/GHIC, parents invited by family. Link the Schengen guide.",
+   "status": "todo"
+  },
+  {
+   "key": "ehic-ghic",
+   "question": "EHIC or GHIC: what the free card pays and what it never will",
+   "group": "policy",
+   "voyelis_impressions": 460,
+   "angle": "Official lists, countries, ski areas and private clinics, repatriation. FR version on the CEAM.",
+   "status": "todo"
+  },
+  {
+   "key": "luggage",
+   "question": "Lost, delayed or stolen luggage: airline first, insurer second",
+   "group": "problem",
+   "voyelis_impressions": 432,
+   "angle": "Montreal Convention limit in force, deadlines, PIR, receipts, single-article limits.",
+   "status": "todo"
+  },
+  {
+   "key": "japan",
+   "question": "Japan: unpaid hospital bills can stop you coming back",
+   "group": "place",
+   "voyelis_impressions": 470,
+   "angle": "Official policy on unpaid medical bills, deposit practice, how to find a hospital.",
+   "status": "todo"
+  },
+  {
+   "key": "when-to-buy",
+   "question": "When to buy: the day cancellation cover starts to matter",
+   "group": "policy",
+   "voyelis_impressions": 229,
+   "angle": "Timeline from booking to departure, waiting periods, known events.",
+   "status": "todo"
+  },
+  {
+   "key": "italy",
+   "question": "Italy: helmets, mountain rescue and rules for ski slopes",
+   "group": "place",
+   "voyelis_impressions": 291,
+   "angle": "Compulsory liability cover on slopes, regional rescue charges, emergency care for visitors.",
+   "status": "todo"
+  },
+  {
+   "key": "policy-expires",
+   "question": "Your policy ends while you are still away",
+   "group": "problem",
+   "voyelis_impressions": 228,
+   "angle": "Automatic extension clauses in hospital or after delays. Do not repeat the 'already abroad' guide.",
+   "status": "todo"
+  },
+  {
+   "key": "canada",
+   "question": "Visiting Canada: provinces do not treat visitors for free",
+   "group": "place",
+   "voyelis_impressions": 430,
+   "angle": "Provincial fees for non-residents, super visa insurance requirement for parents.",
+   "status": "todo"
+  },
+  {
+   "key": "thailand",
+   "question": "Thailand: motorbikes, islands and hospital deposits",
+   "group": "place",
+   "voyelis_impressions": 526,
+   "angle": "Entry insurance rules on the day of writing, transfer from islands, private hospitals.",
+   "status": "todo"
+  },
+  {
+   "key": "medical-evacuation",
+   "question": "Medical evacuation: who decides, who flies you and where",
+   "group": "problem",
+   "voyelis_impressions": 267,
+   "angle": "Difference between evacuation and repatriation, the assistance doctor's role, published cost examples.",
+   "status": "todo"
+  },
+  {
+   "key": "cruise",
+   "question": "On a cruise: the ship's doctor is a private doctor",
+   "group": "policy",
+   "voyelis_impressions": 142,
+   "angle": "Onboard bills, missed port, cabin confinement, why many policies need a cruise option.",
+   "status": "todo"
+  },
+  {
+   "key": "natural-disasters",
+   "question": "Hurricane, volcano, earthquake: what is covered and what is just bad luck",
+   "group": "problem",
+   "voyelis_impressions": 130,
+   "angle": "Known event dates, package travel rights, closed airspace cases.",
+   "status": "todo"
+  },
+  {
+   "key": "georgia",
+   "question": "Georgia made insurance compulsory: what the border asks for",
+   "group": "place",
+   "voyelis_impressions": 95,
+   "angle": "Rule in force, minimum cover, exemptions, accepted documents. Official source required.",
+   "status": "todo"
+  },
+  {
+   "key": "travel-advice",
+   "question": "Your government says don't go: what happens to your cover",
+   "group": "problem",
+   "voyelis_impressions": 160,
+   "angle": "FCDO and France Diplomatie levels, strikes, unrest, war clauses, fear of travelling.",
+   "status": "todo"
+  },
+  {
+   "key": "medical-limit",
+   "question": "How much medical cover is enough?",
+   "group": "policy",
+   "voyelis_impressions": 275,
+   "angle": "Published bill examples by country, Schengen minimum is a visa rule and not a recommendation.",
+   "status": "todo"
+  },
+  {
+   "key": "family",
+   "question": "One policy for the family: children, grandparents and split homes",
+   "group": "who",
+   "voyelis_impressions": 345,
+   "angle": "Definition of family in real wordings, children travelling with others, single parents.",
+   "status": "todo"
+  },
+  {
+   "key": "portugal",
+   "question": "Portugal: public emergency care, private clinics and visitors' bills",
+   "group": "place",
+   "voyelis_impressions": 331,
+   "angle": "SNS charges, EHIC/GHIC, sea rescue and surfing, forest fires.",
+   "status": "todo"
+  },
+  {
+   "key": "mexico",
+   "question": "Mexico: car insurance, hospitals and hurricane season",
+   "group": "place",
+   "voyelis_impressions": 247,
+   "angle": "Compulsory third-party cover for drivers, payment guarantees, sargassum is not a claim.",
+   "status": "todo"
+  },
+  {
+   "key": "visa-refused",
+   "question": "Visa refused: can you get the insurance and the trip refunded?",
+   "group": "problem",
+   "voyelis_impressions": 125,
+   "angle": "Refund clauses in Schengen policies, dates, evidence, appeal and changed dates.",
+   "status": "todo"
+  },
+  {
+   "key": "exclusions",
+   "question": "The exclusions page: twelve lines worth reading first",
+   "group": "policy",
+   "voyelis_impressions": 185,
+   "angle": "Annotated reading of a real policy with page references.",
+   "status": "todo"
+  },
+  {
+   "key": "dubai",
+   "question": "Dubai: prescription medicines, alcohol and your insurer",
+   "group": "place",
+   "voyelis_impressions": 147,
+   "angle": "Official rules on controlled medicines, treatment of visitors, alcohol clauses.",
+   "status": "todo"
+  },
+  {
+   "key": "price",
+   "question": "What moves the price of a policy, and what doesn't",
+   "group": "policy",
+   "voyelis_impressions": 300,
+   "angle": "No HelloSafe prices. Explain factors with our own availability test and public market data.",
+   "status": "todo"
+  },
+  {
+   "key": "cancel-any-reason",
+   "question": "Cancel for any reason: where it exists and what it refunds",
+   "group": "policy",
+   "voyelis_impressions": 99,
+   "angle": "US-style CFAR percentages and deadlines, European equivalents. Do not repeat the cancellation guide.",
+   "status": "todo"
+  },
+  {
+   "key": "remote-work",
+   "question": "Working from another country for a few weeks",
+   "group": "who",
+   "voyelis_impressions": 91,
+   "angle": "Business use, equipment, liability, digital nomad visa insurance requirements.",
+   "status": "todo"
+  },
+  {
+   "key": "alcohol",
+   "question": "Alcohol and claims: how insurers prove it, and when they can't",
+   "group": "problem",
+   "voyelis_impressions": 46,
+   "angle": "Ombudsman decisions and policy wording.",
+   "status": "todo"
+  },
+  {
+   "key": "rental-car",
+   "question": "Rental car accident abroad: three insurances, one bumper",
+   "group": "problem",
+   "voyelis_impressions": 46,
+   "angle": "CDW, excess cover, personal liability exclusions for vehicles.",
+   "status": "todo"
+  },
+  {
+   "key": "usa",
+   "question": "United States: reading the bill and using the insurer's network",
+   "group": "place",
+   "voyelis_impressions": 157,
+   "angle": "Itemised bills, No Surprises Act limits for visitors, urgent care or emergency room.",
+   "status": "todo"
+  },
+  {
+   "key": "egypt",
+   "question": "Egypt: diving accidents, chambers and tour boats",
+   "group": "place",
+   "voyelis_impressions": 145,
+   "angle": "Depth and certification clauses, hyperbaric chamber, boat safety advice.",
+   "status": "todo"
+  },
+  {
+   "key": "maldives",
+   "question": "Maldives: getting from an island to a hospital",
+   "group": "place",
+   "voyelis_impressions": 79,
+   "angle": "Transfers by speedboat or seaplane, diving, resort medical centres.",
+   "status": "todo"
+  },
+  {
+   "key": "compulsory",
+   "question": "Countries that ask for insurance at the border",
+   "group": "place",
+   "voyelis_impressions": 64,
+   "angle": "Official source for each country, date checked. Table with links. Update later rather than duplicate.",
+   "status": "todo"
+  },
+  {
+   "key": "india",
+   "question": "India: e-visa, hospitals and trekking",
+   "group": "place",
+   "voyelis_impressions": 32,
+   "angle": "Payment in advance, altitude rescue, tropical illness and incubation after return.",
+   "status": "todo"
+  },
+  {
+   "key": "claim-file",
+   "question": "Building a claim that doesn't bounce",
+   "group": "problem",
+   "voyelis_impressions": 0,
+   "angle": "Checklist of evidence by type of loss, deadlines, translation of documents.",
+   "status": "todo"
+  },
+  {
+   "key": "refused-claim",
+   "question": "Claim refused: complaint, ombudsman or mediator",
+   "group": "problem",
+   "voyelis_impressions": 0,
+   "angle": "UK Financial Ombudsman and French Médiation de l'assurance steps and time limits, with published figures.",
+   "status": "todo"
+  },
+  {
+   "key": "peru-altitude",
+   "question": "High altitude: Cusco, Kilimanjaro and the height limit in your policy",
+   "group": "policy",
+   "voyelis_impressions": 0,
+   "angle": "Altitude clauses in real wordings, helicopter evacuation, false rescue cases.",
+   "status": "todo"
+  }
+ ]
+}

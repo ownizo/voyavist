@@ -24,7 +24,7 @@ const en = {
       ['The insurer', 'Issues your policy, answers the assistance line and pays claims. Its name is on every offer.']
     ],
     guidesTitle: 'Start with your question',
-    guidesText: 'Eleven guides, each on one question. We’d rather keep eleven accurate than publish a hundred.',
+    guidesText: 'Each guide takes one question, answers it first and shows its sources.',
     allGuides: 'All guides',
     paid: 'How we’re paid: HelloSafe gives us a commission when you buy. You pay the same price as on HelloSafe.'
   },
@@ -45,10 +45,10 @@ const en = {
   },
   guides: {
     title: 'Travel insurance guides | Voyavist',
-    description: 'Eleven practical travel insurance guides: who can get cover, how to read a policy, what to do when things go wrong, and rules for Australia and Turkey.',
+    description: 'Practical travel insurance guides, one question each: who can get cover, how to read a policy, what to do when things go wrong, and destinations with their own rules.',
     h1: 'Guides',
     lead: 'One guide per question, with its sources. When a rule changes we update the guide instead of writing a new one.',
-    groups: { who: 'Who can be insured', policy: 'Choosing a policy', problem: 'When something goes wrong', place: 'Two destinations with a catch' }
+    groups: { who: 'Who can be insured', policy: 'Choosing a policy', problem: 'When something goes wrong', place: 'Destinations with rules of their own' }
   },
   guide: {
     updated: 'Updated {date}',
@@ -117,7 +117,7 @@ const fr: UI = {
       ['L’assureur', 'Émet votre contrat, répond au numéro d’assistance et règle les sinistres. Son nom figure sur chaque offre.']
     ],
     guidesTitle: 'Partez de votre question',
-    guidesText: 'Onze guides, un par question. Nous préférons en tenir onze à jour plutôt qu’en publier cent.',
+    guidesText: 'Chaque guide traite une question, y répond d’abord et cite ses sources.',
     allGuides: 'Tous les guides',
     paid: 'Notre rémunération : HelloSafe nous verse une commission si vous souscrivez. Vous payez le même prix que chez HelloSafe.'
   },
@@ -138,10 +138,10 @@ const fr: UI = {
   },
   guides: {
     title: 'Guides de l’assurance voyage | Voyavist',
-    description: 'Onze guides pratiques sur l’assurance voyage : qui peut s’assurer, comment lire un contrat, que faire en cas de problème, l’Australie et la Turquie.',
+    description: 'Guides pratiques sur l’assurance voyage, un par question : qui peut s’assurer, comment lire un contrat, que faire en cas de problème, destinations à règles propres.',
     h1: 'Guides',
     lead: 'Un guide par question, avec ses sources. Quand une règle change, nous mettons le guide à jour au lieu d’en écrire un autre.',
-    groups: { who: 'Qui peut s’assurer', policy: 'Choisir un contrat', problem: 'Quand ça se passe mal', place: 'Deux destinations à surveiller' }
+    groups: { who: 'Qui peut s’assurer', policy: 'Choisir un contrat', problem: 'Quand ça se passe mal', place: 'Destinations aux règles particulières' }
   },
   guide: {
     updated: 'Mis à jour le {date}',
