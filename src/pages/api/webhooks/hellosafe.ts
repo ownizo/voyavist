@@ -52,3 +52,9 @@ export const POST: APIRoute = async ({ request }) => {
   if (result === 'sent') await saveSale(id, { receivedAt, notified: true, event });
   return new Response('ok');
 };
+
+/** Opening the address in a browser shows whether the webhook can receive events. Reveals no value. */
+export const GET: APIRoute = () => {
+  const missing = ['ATLAS_WEBHOOK_SECRET', 'RESEND_API_KEY'].filter((name) => !env(name));
+  return new Response(missing.length ? `Not ready. Missing in Netlify: ${missing.join(', ')}` : 'Webhook ready. HelloSafe sends events here with POST.', { status: missing.length ? 503 : 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+};
