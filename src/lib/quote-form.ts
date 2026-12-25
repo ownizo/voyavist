@@ -194,6 +194,9 @@ export function initQuote(root: HTMLElement) {
     }
   };
 
+  let depth = 0;
+  // replace(): opening the checkout must not add a browser history entry of its own
+  const load = (url: string) => { try { frame.contentWindow!.location.replace(url); } catch { frame.src = url; } };
   async function pay(offerId: number, button: HTMLButtonElement) {
     if (!current) return;
     payError.hidden = true;
@@ -204,9 +207,11 @@ export function initQuote(root: HTMLElement) {
       if (r.status === 410) return fail(f.errors.expired);
       const d = await r.json();
       if (!r.ok || !d.embedUrl) throw new Error();
-      frame.src = d.embedUrl;
+      load(d.embedUrl);
       dialog.querySelector('a')!.href = d.url;
       dialog.showModal();
+      history.pushState({ checkout: true }, '');
+      depth = history.length;
       document.documentElement.style.overflow = 'hidden';
     } catch {
       payError.textContent = f.errors.unavailable;
@@ -218,5 +223,12 @@ export function initQuote(root: HTMLElement) {
     }
   }
   $('[data-close]').onclick = () => dialog.close();
-  dialog.onclose = () => { frame.src = 'about:blank'; document.documentElement.style.overflow = ''; };
+  dialog.onclose = () => {
+    load('about:blank');
+    document.documentElement.style.overflow = '';
+    // Drop our own history entry, unless the checkout added pages after it.
+    if (history.state?.checkout && history.length === depth) history.back();
+  };
+  // The phone's back button closes the window and leaves the offers on screen.
+  window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
 }
