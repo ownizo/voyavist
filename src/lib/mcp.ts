@@ -10,7 +10,7 @@ import { OPERATOR, PARTNER, SITE } from '../site';
 type Json = Record<string, any>;
 type Result = { text: string; data?: Json; isError?: boolean };
 
-export const SERVER_INFO = { name: 'voyavist', title: 'Voyavist travel insurance', version: '1.0.0', websiteUrl: SITE.url };
+export const SERVER_INFO = { name: 'voyavist', title: 'Voyavist travel insurance', version: '1.1.0', websiteUrl: SITE.url };
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 const DISCLOSURE =
@@ -18,7 +18,7 @@ const DISCLOSURE =
   `${SITE.name}, run by ${OPERATOR.name}, is a marketing site: it is not an insurer or an insurance intermediary, gives no personal advice, takes no payment and issues no policy. It receives a commission from ${PARTNER.name} when a policy is bought through its links.`;
 
 export const INSTRUCTIONS =
-  'Voyavist returns live travel insurance offers for one trip and short, sourced guides in English and French. ' +
+  'Voyavist compares live travel insurance offers for one trip: search_travel_insurance, then compare_offers for a side-by-side view or get_offer_details for one offer. It also has short, sourced guides in English and French. ' +
   'Ask the traveller for country of residence, destinations, dates and the exact age of each traveller; never guess them and never change the residence to obtain more offers. ' +
   'Show price, medical limit and excess together with the insurer name and the policy documents. Do not say that a medical condition or an activity is covered unless the policy documents say so. ' +
   'Do not ask for names, contact details or medical history: the traveller enters those on HelloSafe. ' +
@@ -44,15 +44,27 @@ const offerSummary = (o: Json, key: string) => ({
   price: o.price,
   main_cover: Object.fromEntries(COVER_LABELS.map(([slug, label]) => [label, coverText(o.cover[slug], o.coverCurrency)]).filter(([, v]) => v)),
   documents: o.documents,
-  buy_url: `${SITE.url}/go/${key}/${o.id}`
+  offer_url: `${SITE.url}/go/${key}/${o.id}`
 });
+
+/** API keys such as "preExistingConditions" as words. */
+const words = (slug: string) => slug.replace('rapatriation', 'repatriation').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+/**
+ * One guarantee for the assistant. HelloSafe's free-text excess notes can hold internal remarks, so they are never passed on.
+ * The API also marks pre-existing conditions as "included" on policies whose terms exclude many of them: send the reader to the terms.
+ */
+function coverLine(slug: string, g: Json, currency?: string): string {
+  if (/preExisting|seniorConditions|subscriptionConditions/i.test(slug)) return 'Conditions and exclusions apply: read the policy terms';
+  return (coverText(g, currency) ?? '') + (g.excessDetails ? '. Conditions apply to the excess: read the policy terms' : '');
+}
+const allCover = (o: Json) => Object.fromEntries(Object.entries(o.cover as Json).map(([slug, g]) => [words(slug), coverLine(slug, g, o.coverCurrency)]));
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
 export const TOOLS = [
   {
     name: 'search_travel_insurance',
     title: 'Search travel insurance offers',
-    description: `Live travel insurance offers for one trip, with price, main cover, excess, policy documents and a link to buy on ${PARTNER.name}. Read-only: nothing is bought. ${DISCLOSURE}`,
+    description: `Live travel insurance offers for one trip, with price, main cover, excess, policy documents and a link to the offer on the ${PARTNER.name} website. Use it when someone wants to compare travel insurance or see prices for a trip. Read-only: nothing is bought or charged. ${DISCLOSURE}`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -71,6 +83,21 @@ export const TOOLS = [
       additionalProperties: false
     },
     annotations: { ...readOnly, openWorldHint: true }
+  },
+  {
+    name: 'compare_offers',
+    title: 'Compare offers side by side',
+    description: 'Puts 2 to 4 offers from one search side by side: price, medical limit, repatriation, cancellation, baggage, personal liability, excess and policy documents. Use it when the traveller hesitates between offers. It does not rank them or pick one.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        search_id: { type: 'string', description: 'search_id returned by search_travel_insurance' },
+        offer_ids: { type: 'array', items: { type: 'integer' }, minItems: 2, maxItems: 4, description: 'offer_id values from the same search' }
+      },
+      required: ['search_id', 'offer_ids'],
+      additionalProperties: false
+    },
+    annotations: { ...readOnly, openWorldHint: false }
   },
   {
     name: 'get_offer_details',
@@ -111,24 +138,40 @@ const lang = (v: unknown): Locale => (v === 'fr' ? 'fr' : 'en');
 const RUN: Record<string, (a: Json) => Promise<Result>> = {
   async search_travel_insurance(a) {
     const language = lang(a.language);
-    const { key, trip, offers } = await quote(
+    const { key, offers } = await quote(
       { residence: a.residence_country, destinations: a.destination_countries, start: a.start_date, end: a.end_date, ages: a.traveller_ages, type: a.trip_type, cancellation: a.cancellation_cover, tripCost: a.trip_cost, sports: a.sports_cover },
       language,
       'mcp'
     );
     if (!offers.length) return { text: 'No insurer returned an offer for these exact details. Say so plainly. Age, trip length and country of residence are the usual reasons; do not suggest changing true details.', data: { offers: [] } };
     const list = offers.map((o) => offerSummary(o, key));
-    const lines = list.map((o) => `- ${o.insurer} ${o.policy} (offer_id ${o.offer_id}): ${o.price.from ? 'from ' : ''}${o.price.amount} ${o.price.currency}. ${Object.entries(o.main_cover).map(([k, v]) => `${k}: ${v}`).join('; ')}. Buy: ${o.buy_url}`);
+    const lines = list.map((o) => `- ${o.insurer} ${o.policy} (offer_id ${o.offer_id}): ${o.price.from ? 'from ' : ''}${o.price.amount} ${o.price.currency}. ${Object.entries(o.main_cover).map(([k, v]) => `${k}: ${v}`).join('; ')}. Continue on HelloSafe: ${o.offer_url}`);
     return {
       text: `${offers.length} offers. search_id: ${key} (valid 6 hours).\n${lines.join('\n')}\n\nThe traveller must read the policy documents (IPID and terms) before paying on ${PARTNER.name}. ${DISCLOSURE}`,
-      data: { search_id: key, trip, offers: list, notice: DISCLOSURE }
+      data: { search_id: key, offers: list, notice: DISCLOSURE }
     };
+  },
+  async compare_offers(a) {
+    const q = isKey(a.search_id) ? await loadQuote(a.search_id) : null;
+    if (!q) return fail('Unknown or expired search. Run search_travel_insurance again.');
+    const ids: number[] = [...new Set<number>(Array.isArray(a.offer_ids) ? a.offer_ids : [])];
+    const found = ids.map((id) => q.offers.find((x) => x.id === id));
+    if (ids.length < 2 || ids.length > 4 || found.some((o) => !o)) return fail('Give 2 to 4 different offer_id values from this search.');
+    const offers = found.map((o) => offerSummary(o!, a.search_id));
+    const rows: [string, (o: (typeof offers)[number]) => string][] = [
+      ['Price', (o) => `${o.price.from ? 'from ' : ''}${o.price.amount} ${o.price.currency}`],
+      ...COVER_LABELS.map(([, label]) => [label, (o) => o.main_cover[label] ?? 'Not confirmed: check the terms'] as [string, (o: (typeof offers)[number]) => string]),
+      ['Policy terms', (o) => (o.documents.terms ? `[Terms](${o.documents.terms})` : 'Ask HelloSafe')],
+      ['Offer', (o) => `[Continue on HelloSafe](${o.offer_url})`]
+    ];
+    const table = [`| | ${offers.map((o) => `${o.insurer} ${o.policy}`).join(' | ')} |`, `|---|${offers.map(() => '---').join('|')}|`, ...rows.map(([k, f]) => `| ${k} | ${offers.map(f).join(' | ')} |`)];
+    return { text: `${table.join('\n')}\n\nCheck the exclusions in the policy terms before choosing. ${DISCLOSURE}`, data: { search_id: a.search_id, offers, notice: DISCLOSURE } };
   },
   async get_offer_details(a) {
     const q = isKey(a.search_id) ? await loadQuote(a.search_id) : null;
     const o = q?.offers.find((x) => x.id === a.offer_id);
     if (!q || !o) return fail('Unknown or expired search. Run search_travel_insurance again.');
-    const cover = Object.fromEntries(Object.entries(o.cover as Json).map(([slug, g]) => [slug, [coverText(g, o.coverCurrency), g.excessDetails].filter(Boolean).join('. ')]));
+    const cover = allCover(o);
     const data = { ...offerSummary(o, a.search_id), all_cover: cover };
     return { text: `${JSON.stringify(data, null, 1)}\n\nA guarantee that is missing from this list was not confirmed by the insurer: treat it as not covered. The policy terms prevail.`, data };
   },
