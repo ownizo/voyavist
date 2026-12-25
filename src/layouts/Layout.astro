@@ -32,11 +32,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organiz
     <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(path)} />
     <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
-    <meta property="og:image" content={`${SITE.url}/brand/og-${locale}.png`} />
+    <meta property="og:image" content={`${SITE.url}/brand/og-${locale}.png?v=2`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline type="application/ld+json" set:html={ld} />
@@ -46,7 +46,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organiz
     <p class="notice">{ui.notice}</p>
     <div class="rails"><div class="frame">
       <header class="head row">
-        <a class="logo" href={pagePath(locale, 'home')}><img src="/brand/logo.svg" alt="Voyavist" width="299" height="64" /></a>
+        <a class="logo" href={pagePath(locale, 'home')}><img src="/brand/logo.svg?v=2" alt="Voyavist" width="300" height="64" /></a>
         <nav aria-label={ui.nav.menu}>
           {links.map(([k, label]) => <a href={pagePath(locale, k)} aria-current={current(pagePath(locale, k))}>{label}</a>)}
           <a href={otherPath} lang={other} hreflang={other}>{t(other).langName}</a>
