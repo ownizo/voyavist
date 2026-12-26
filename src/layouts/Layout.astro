@@ -72,5 +72,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organiz
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </nav>
     </div></footer>
+    <script>
+      import { countVisit } from '../lib/visits';
+      countVisit();
+    </script>
   </body>
 </html>

@@ -18,6 +18,7 @@ description: Ce que voyavist.com fait des données de voyage et des e-mails, ce 
 | Informations de voyage saisies : pays de résidence, destinations, dates, âges, options, coût du voyage | Obtenir les offres de HelloSafe et ouvrir la souscription de celle que vous choisissez | Mesures précontractuelles à votre demande (RGPD, art. 6.1.b) | 6 heures, puis suppression au nettoyage horaire suivant |
 | Lien d’achat HelloSafe et référence aléatoire | Garder le lien actif et permettre à HelloSafe d’attribuer la vente au site | Intérêt légitime à exploiter le service et à être rémunéré (art. 6.1.f) | 30 jours au plus pour le lien |
 | Avis de vente envoyés par HelloSafe : numéro de commande, statut, assureur, montants, commission, dates et notre référence aléatoire | Suivre notre commission et tenir la comptabilité | Obligation légale et intérêt légitime (art. 6.1.c et f) | Durée exigée par le droit comptable portugais, en principe 10 ans |
+| Comptage des pages : adresse de la page, site d’origine et campagne, pays, type d’appareil, temps passé, usage du comparateur (nombre d’offres affichées, offre choisie, vente confirmée) | Savoir quelles pages et quelles sources sont utiles | Intérêt légitime (art. 6.1.f) | Sans durée fixe : ces comptages ne vous identifient pas |
 | E-mails que vous nous envoyez | Vous répondre | Intérêt légitime (art. 6.1.f) | 24 mois au plus après le dernier message |
 | Journaux techniques avec adresse IP, tenus par l’hébergeur | Sécurité et correction des erreurs | Intérêt légitime (art. 6.1.f) | Selon la durée appliquée par l’hébergeur |
 
@@ -35,12 +36,13 @@ Si un assistant utilise notre serveur MCP pour vous, il nous transmet les mêmes
 
 ## 5. Cookies
 
-Nous ne déposons aucun cookie de publicité, de mesure d’audience ou de profilage ; il n’y a donc pas de bandeau. Si nous ajoutons un jour des statistiques soumises à consentement, nous vous le demanderons d’abord. Les calculateurs fonctionnent dans votre navigateur et n’envoient rien.
+Nous ne déposons aucun cookie de publicité, de mesure d’audience ou de profilage ; il n’y a donc pas de bandeau. Notre propre compteur enregistre les pages vues sans cookie et ne stocke rien sur votre appareil. Votre adresse IP sert un instant à déterminer le pays et n’est pas conservée dans les comptages. Le compteur ne reçoit jamais vos dates, âges ou destinations. Pour vous y opposer sur un appareil, ouvrez [ce lien](/fr?no-count=1) : ce seul choix est enregistré dans votre navigateur. Si nous ajoutons un jour des statistiques soumises à consentement, nous vous le demanderons d’abord. Les calculateurs fonctionnent dans votre navigateur et n’envoient rien.
 
 ## 6. Destinataires
 
 - **HelloSafe** (France) : informations de voyage, pour établir les offres.
 - **Netlify** (États-Unis) : hébergement, stockage des devis temporaires et journaux techniques.
+- **Supabase** (base de données en Irlande) : comptage des pages.
 - **Resend** (États-Unis) : envoi d’e-mails internes sur les ventes, sans données client.
 - **Notre fournisseur de messagerie :** les messages que vous nous envoyez.
 

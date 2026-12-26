@@ -61,3 +61,9 @@ test('flight checker: scope, cause and amounts', () => {
   assert.deepEqual(flightResult({ ...f, to: 'eu' }), { applies: true, amount: 400 });
   assert.deepEqual(flightResult({ ...f, cause: 'extraordinary' }), { applies: true, amount: 0 });
 });
+
+test('the visit counter keeps campaign parameters and drops trip details', async () => {
+  const { cleanUrl } = await import('../src/lib/visits.ts');
+  assert.equal(cleanUrl('https://voyavist.com/compare?destinations=TR&ages=72&utm_source=chatgpt.com#x'), 'https://voyavist.com/compare?utm_source=chatgpt.com');
+  assert.equal(cleanUrl('https://voyavist.com/fr/comparer?residence=FR'), 'https://voyavist.com/fr/comparer');
+});

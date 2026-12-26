@@ -120,6 +120,9 @@ export function initQuote(root: HTMLElement) {
   };
   const medical = (o: Offer) => { const g = o.cover.hospitalFeesAbroad; return g?.state === 'actual_costs' || g?.state === 'unlimited' ? Infinity : typeof g?.value === 'number' ? g.value : 0; };
 
+  /** Anonymous counts for the visit counter (visits.ts): never ages, dates or countries. */
+  const report = (event: string, data: Record<string, unknown>) => window.dispatchEvent(new CustomEvent('vv:quote', { detail: { event, tripType: type.value, data } }));
+
   let current: { key: string; offers: Offer[]; all: boolean; cancellation: boolean } | null = null;
   const safe = (u?: string) => (u && u.startsWith('https://') ? u : undefined);
   const draw = () => {
@@ -189,6 +192,7 @@ export function initQuote(root: HTMLElement) {
       draw();
       show('results');
       results.focus();
+      report('quote_viewed', { offers: n });
     } catch {
       fail(f.errors.unavailable);
     }
@@ -200,6 +204,8 @@ export function initQuote(root: HTMLElement) {
   async function pay(offerId: number, button: HTMLButtonElement) {
     if (!current) return;
     payError.hidden = true;
+    const o = current.offers.find((x) => x.id === offerId);
+    report('offer_clicked', { insurer: o?.insurer, price: o?.price.amount, currency: o?.price.currency, position: o?.position });
     button.disabled = true;
     button.textContent = f.opening;
     try {
