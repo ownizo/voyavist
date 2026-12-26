@@ -23,4 +23,4 @@ export const EDITOR = {
   photo: '/images/hugo-goncalves-640.jpg',
   photoWebp: '/images/hugo-goncalves-640.webp'
 };
-export const LEGAL_UPDATED = '2026-12-25';
+export const LEGAL_UPDATED = { terms: '2026-12-25', privacy: '2026-12-26' };

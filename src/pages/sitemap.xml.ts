@@ -8,7 +8,7 @@ import { abs } from '../lib/seo';
 export const GET: APIRoute = async () => {
   const guides = await getCollection('guides');
   const groups: { paths: Record<Locale, string>; date: (l: Locale) => string | undefined }[] = [
-    ...(Object.keys(PAGE_PATHS) as PageKey[]).map((k) => ({ paths: PAGE_PATHS[k], date: () => (k === 'terms' || k === 'privacy' ? LEGAL_UPDATED : undefined) })),
+    ...(Object.keys(PAGE_PATHS) as PageKey[]).map((k) => ({ paths: PAGE_PATHS[k], date: () => (k === 'terms' || k === 'privacy' ? LEGAL_UPDATED[k] : undefined) })),
     ...GUIDE_KEYS.map((k) => ({ paths: { en: guidePath('en', k), fr: guidePath('fr', k) }, date: (l: Locale) => guides.find((g) => g.data.key === k && g.data.locale === l)?.data.updated.toISOString().slice(0, 10) }))
   ];
   const urls = groups.flatMap(({ paths, date }) =>

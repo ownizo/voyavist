@@ -46,7 +46,7 @@ Nous ne déposons aucun cookie de publicité, de mesure d’audience ou de profi
 - **Resend** (États-Unis) : envoi d’e-mails internes sur les ventes, sans données client.
 - **Notre fournisseur de messagerie :** les messages que vous nous envoyez.
 
-Netlify et Resend agissent pour notre compte. Les transferts vers les États-Unis reposent sur le cadre de protection des données UE-États-Unis lorsque le prestataire est certifié, ou sur les clauses contractuelles types de la Commission européenne.
+Netlify, Supabase et Resend agissent pour notre compte. Les transferts vers les États-Unis reposent sur le cadre de protection des données UE-États-Unis lorsque le prestataire est certifié, ou sur les clauses contractuelles types de la Commission européenne.
 
 Nous ne vendons aucune donnée et ne prenons aucune décision automatisée à votre sujet.
 

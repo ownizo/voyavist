@@ -46,7 +46,7 @@ We set no cookies for advertising, analytics or profiling, so there is no cookie
 - **Resend** (United States): delivery of internal emails about sales, without customer details.
 - **Our email provider:** messages you send us.
 
-Netlify and Resend act on our behalf. Transfers to the United States rely on the EU-US Data Privacy Framework where the provider is certified, or on the European Commission's standard contractual clauses.
+Netlify, Supabase and Resend act on our behalf. Transfers to the United States rely on the EU-US Data Privacy Framework where the provider is certified, or on the European Commission's standard contractual clauses.
 
 We don't sell data or make automated decisions about you.
 
