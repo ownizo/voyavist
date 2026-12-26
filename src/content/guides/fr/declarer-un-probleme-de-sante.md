@@ -8,9 +8,10 @@ description: Maladie antérieure, état stabilisé, fausse déclaration. Ce que 
 answer: Répondez exactement aux questions posées et gardez-en une copie. Beaucoup de contrats vendus en France ne posent aucune question de santé, mais excluent quand même les maladies non stabilisées. L’absence de questionnaire ne veut donc pas dire que vous êtes couvert.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Légifrance : code des assurances (articles L113-2, L113-8 et L113-9)"
-    url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073984/
+    url: https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006158890
   - title: "Ameli : vacances à l’étranger, votre prise en charge"
     url: https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger
   - title: "La médiation de l’assurance"

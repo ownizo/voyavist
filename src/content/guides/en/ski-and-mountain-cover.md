@@ -8,13 +8,14 @@ description: Who bills you for a piste rescue in France, why Italy asks for liab
 answer: Check three things that ordinary travel cover may leave out. Search and rescue has its own limit. Liability is compulsory on Italian pistes. Off-piste skiing is often covered only with a qualified guide. An EHIC or GHIC does not pay for mountain rescue or for getting you home.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?type=mountain&sports=1"
 image: mountain
 sources:
   - title: "Selectra: piste rescue bills in Chamonix, winter 2024-2025 (French)"
     url: https://selectra.info/assurance/actualites/marche/ski-secours-piste-facture-mairie-assurance
   - title: "Institut national de la consommation: skiing and insurance (French)"
-    url: https://www.inc-conso.fr/node/10358
+    url: https://www.inc-conso.fr/content/ski-et-assurances
   - title: "Italy: Legislative Decree 40/2021 on winter sports safety (Italian)"
     url: https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=21G00047&atto.dataPubblicazioneGazzetta=2021-03-19&tipoDettaglio=vigente
   - title: "Stiftung Warentest: who pays for mountain rescue (German)"

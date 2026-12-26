@@ -18,6 +18,8 @@ const guides = defineCollection({
     answer: z.string().max(520),
     published: z.coerce.date(),
     updated: z.coerce.date(),
+    /** Day every source of the guide was last checked. Leave out if any was not. */
+    checked: z.coerce.date().optional(),
     tool: z.enum(['annual', 'flight']).optional(),
     /** Query string that prefills the comparison form. */
     compare: z.string().default(''),

@@ -8,11 +8,12 @@ description: What counts as pre-existing, what "stable" means in a policy, and h
 answer: If you have seen a doctor, taken medicine or waited for test results in the past two years, assume an insurer will want to know. Declaring does not guarantee cover, so get the answer in writing. A policy that excludes your condition can still pay for everything unrelated to it.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "MoneyHelper: travel insurance if you have a medical condition"
     url: https://www.moneyhelper.org.uk/en/everyday-money/insurance/travel-insurance-if-you-have-a-medical-condition
   - title: "UK Consumer Insurance (Disclosure and Representations) Act 2012"
-    url: https://www.legislation.gov.uk/ukpga/2012/6/contents
+    url: https://www.legislation.gov.uk/ukpga/2012/6
   - title: "Financial Ombudsman Service: travel insurance complaints"
     url: https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/travel-insurance
 ---

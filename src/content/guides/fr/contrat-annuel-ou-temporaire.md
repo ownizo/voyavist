@@ -8,6 +8,7 @@ description: Un calculateur avec vos propres prix, et les trois limites qui peuv
 answer: Additionnez le prix des contrats temporaires que vous prendriez vraiment, avec les mêmes garanties, et comparez avec le prix annuel. Vérifiez ensuite votre voyage le plus long. S’il dépasse la durée autorisée par le contrat annuel, il faudra une deuxième assurance.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 tool: annual
 compare: "?type=annual"
 sources:
@@ -16,7 +17,7 @@ sources:
   - title: "Règlement (UE) 2017/1469 : le document d’information sur le produit d’assurance"
     url: https://eur-lex.europa.eu/eli/reg_impl/2017/1469/oj
   - title: "Légifrance : code des assurances"
-    url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073984/
+    url: https://www.legifrance.gouv.fr/loda/id/LEGISCTA000006158890
 ---
 
 Vous lirez partout que l’annuel devient intéressant « à partir de trois voyages ». Trois week-ends à Lisbonne ou trois semaines au Canada ? Le résultat n’est pas le même. Faites plutôt le calcul ci-dessus avec vos devis.

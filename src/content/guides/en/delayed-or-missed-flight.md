@@ -8,6 +8,7 @@ description: Check in a few seconds whether EU rules may apply to your flight, t
 answer: On most flights leaving the EU, the airline owes you care during a long wait and may owe €250 to €600 if you arrive three hours late or more. Insurance is for what the airline does not owe, such as a missed cruise or a second flight booked separately. Claim from the airline first.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 tool: flight
 sources:
   - title: "Council of the EU: air passenger rights"
@@ -15,7 +16,7 @@ sources:
   - title: "Your Europe: air passenger rights"
     url: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm
   - title: "Regulation (EU) 2026/2202 amending the air passenger rules"
-    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2202
+    url: https://eur-lex.europa.eu/eli/reg/2026/2202/oj/eng
 ---
 
 The queue at the service desk is the worst place to learn your rights. Use the checker above to see which rules may apply, then come back for the part that concerns insurance.

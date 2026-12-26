@@ -53,6 +53,8 @@ const en = {
   guide: {
     updated: 'Updated {date}',
     reviewed: 'Reviewed by {name} on {date}',
+    publisher: 'Published by Voyavist',
+    checked: 'Sources checked on {date}',
     editor: 'Editor: {name}',
     answer: 'The short answer',
     sources: 'Sources',
@@ -146,6 +148,8 @@ const fr: UI = {
   guide: {
     updated: 'Mis à jour le {date}',
     reviewed: 'Relu par {name} le {date}',
+    publisher: 'Publié par Voyavist',
+    checked: 'Sources vérifiées le {date}',
     editor: 'Responsable éditorial : {name}',
     answer: 'En bref',
     sources: 'Sources',

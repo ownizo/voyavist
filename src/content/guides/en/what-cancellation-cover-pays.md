@@ -8,6 +8,7 @@ description: Listed reasons, "any justified reason" and "cancel for any reason" 
 answer: Cancellation cover pays back prepaid costs you can't recover elsewhere, when you cancel for a reason the policy accepts and can prove it. Changing your mind is not one of them unless you bought a true "cancel for any reason" option, which refunds only part of the cost.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?cancellation=1"
 sources:
   - title: "NAIC (US insurance regulators): travel insurance"

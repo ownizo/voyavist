@@ -8,6 +8,7 @@ description: Four questions to put to your bank's insurance booklet, with real l
 answer: A good card can be enough for a short trip close to home. It is weakest on medical limits for expensive countries, on trips over 90 days and for people who aren't travelling with the cardholder. Read the insurance booklet for your exact card; the brand name alone tells you nothing.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Hello bank!: Visa Premier assistance booklet, May 2022 (French, PDF)"
     url: https://m-webservices.hellobank.fr/content/dam/hellobank/rsc/contrib/document/cartes/CG_HB_ASSISTANCE_VISA_PREMIER.pdf

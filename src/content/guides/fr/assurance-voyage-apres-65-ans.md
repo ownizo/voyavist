@@ -8,6 +8,7 @@ description: Même voyage à 40, 66, 76 et 86 ans. Nous avons compté les offres
 answer: L’âge réduit surtout le nombre d’assureurs qui vous répondent. Lors de notre test pour deux semaines aux États-Unis, un résident français recevait 13 offres à 40 ans, 8 à 66 ans, 3 à 76 ans et 2 à 86 ans. Cherchez avec votre âge exact au départ, et avant de payer le voyage.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?ages=70"
 sources:
   - title: "Test de disponibilité Voyavist, 25 décembre 2026 (JSON, en anglais)"

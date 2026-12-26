@@ -167,7 +167,9 @@ dialog.pay::backdrop { background: rgb(16 38 59 / .7); }
 .article aside > div { position: sticky; top: 24px; padding: 28px; display: grid; gap: 14px; background: var(--water); border-radius: 18px; }
 .article aside h2 { font-size: 1.3rem; }
 @media (max-width: 960px) { .article { grid-template-columns: minmax(0, 1fr); } }
-.byline { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 24px; font-size: 15px; }
+.byline { display: flex; align-items: center; gap: 14px; margin-top: 24px; font-size: 15px; }
+.byline img { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.byline p { display: flex; flex-wrap: wrap; gap: 2px 20px; }
 .answer { max-width: 44rem; background: var(--land); border-radius: 18px; padding: 26px 28px; font-weight: 500; }
 .answer h2 { font-size: 1.05rem; letter-spacing: -.01em; margin-bottom: 8px; }
 .prose { max-width: 44rem; }

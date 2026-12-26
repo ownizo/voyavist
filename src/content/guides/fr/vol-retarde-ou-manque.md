@@ -8,6 +8,7 @@ description: Vérifiez si les règles européennes peuvent s’appliquer à votr
 answer: Pour un vol au départ de l’Union européenne, la compagnie doit vous prendre en charge pendant l’attente et peut vous devoir de 250 à 600 € si vous arrivez avec trois heures de retard ou plus. L’assurance intervient ensuite, pour ce que la compagnie ne doit pas.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 tool: flight
 sources:
   - title: "Conseil de l’UE : droits des passagers aériens (en anglais)"
@@ -15,7 +16,7 @@ sources:
   - title: "L’Europe est à vous : droits des passagers aériens"
     url: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_fr.htm
   - title: "Règlement (UE) 2026/2202 modifiant les droits des passagers"
-    url: https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32026R2202
+    url: https://eur-lex.europa.eu/eli/reg/2026/2202/oj?locale=fr
 ---
 
 Deux interlocuteurs, deux logiques. La compagnie applique un règlement européen. L’assureur applique votre contrat. Si vous vous adressez au second avant le premier, il vous renverra souvent vers la compagnie.

@@ -23,15 +23,21 @@ const graph = [
   { '@type': 'Article', headline: d.title, description: d.description, inLanguage: locale, url: abs(path), mainEntityOfPage: abs(path), datePublished: iso(d.published), dateModified: iso(d.updated), image: SITE.url + (d.image ? PHOTOS[d.image].src : `/brand/og-${locale}.png`), author: { '@id': orgId }, editor: person(locale), publisher: { '@id': orgId }, citation: d.sources.map((s) => s.url) },
   breadcrumbs([['Voyavist', pagePath(locale, 'home')], [ui.nav.guides, pagePath(locale, 'guides')], [d.title, path]])
 ];
-const [by, date] = [reviewed ? g.reviewed : g.editor, reviewed ? longDate(reviewed, locale) : ''];
-const [before, after] = by.replace('{date}', date).split('{name}');
+const [before, after] = g.editor.split('{name}');
+const reviewLine = reviewed && g.reviewed.replace('{name}', EDITOR.name).replace('{date}', longDate(reviewed, locale));
 ---
 <Layout locale={locale} title={n(d.seoTitle ?? d.title)} description={n(d.description)} type="article" graph={graph}
   alternates={{ en: guidePath('en', key), fr: guidePath('fr', key) }}>
   <article>
     <header class="sea pad">
       <h1 style="max-width:18em;font-size:clamp(1.9rem,3.8vw,2.9rem)">{n(d.title)}</h1>
-      <p class="byline"><span>{before}<a href={pagePath(locale, 'editor')} rel="author">{EDITOR.name}</a>{after}</span><time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time></p>
+      <div class="byline">
+        <img src="/images/hugo-goncalves-112.jpg" alt="" width="56" height="56" />
+        <div>
+          <p><b>{g.publisher}</b><span>{before}<a href={pagePath(locale, 'editor')} rel="author">{EDITOR.name}</a>{after}</span></p>
+          <p>{d.checked && <time datetime={iso(d.checked)}>{g.checked.replace('{date}', longDate(d.checked, locale))}</time>}<time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time>{reviewLine && <span>{reviewLine}</span>}</p>
+        </div>
+      </div>
     </header>
     {d.image && <figure class="photo"><img src={PHOTOS[d.image].src} alt={PHOTOS[d.image].alt[locale]} width="1200" height="675" /><figcaption><Credit id={d.image} locale={locale} /></figcaption></figure>}
     <div class="article">

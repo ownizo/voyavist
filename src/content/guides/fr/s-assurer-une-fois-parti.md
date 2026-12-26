@@ -8,13 +8,14 @@ description: Certains assureurs acceptent les voyageurs déjà à l’étranger.
 answer: Souscrire après le départ est parfois possible, mais jamais pour un problème déjà survenu, et souvent avec un délai de carence. Si vous avez déjà un contrat, prolongez-le avant son terme. Si vous êtes malade ou blessé, faites-vous soigner d’abord.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Ameli : vacances à l’étranger, votre prise en charge"
     url: https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger
   - title: "Commission européenne : carte européenne d’assurance maladie"
     url: https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_fr
-  - title: "France Diplomatie : conseils aux voyageurs"
-    url: https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/
+  - title: "France Diplomatie : questions fréquentes sur le voyage"
+    url: https://www.diplomatie.gouv.fr/fr/services/faq/voyage
 ---
 
 Avant de chercher un nouveau contrat, vérifiez que vous n’êtes pas déjà couvert. C’est souvent le cas sans qu’on le sache.

@@ -8,6 +8,7 @@ description: Qui facture les secours sur piste, ce que vaut la CEAM à l’étra
 answer: L’Assurance Maladie ne rembourse pas les secours sur piste, et la commune peut vous les facturer. Vérifiez la ligne « frais de recherche et de secours » de votre contrat, la responsabilité civile (obligatoire en Italie) et la condition imposée pour le hors-piste.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?type=mountain&sports=1"
 image: mountain
 sources:
@@ -16,7 +17,7 @@ sources:
   - title: "Selectra : facture des secours sur piste, exemple de Chamonix"
     url: https://selectra.info/assurance/actualites/marche/ski-secours-piste-facture-mairie-assurance
   - title: "Institut national de la consommation : ski et assurances"
-    url: https://www.inc-conso.fr/node/10358
+    url: https://www.inc-conso.fr/content/ski-et-assurances
   - title: "Italie : décret législatif 40/2021 sur la sécurité des sports d’hiver (en italien)"
     url: https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=21G00047&atto.dataPubblicazioneGazzetta=2021-03-19&tipoDettaglio=vigente
 ---

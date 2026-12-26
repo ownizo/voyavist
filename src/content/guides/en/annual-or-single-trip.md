@@ -8,6 +8,7 @@ description: A calculator that uses your own prices, plus the three limits that 
 answer: Compare the annual price with the total of the single policies you would really buy, using the same level of cover. Then check your longest trip. If it is longer than the annual policy allows, you will need a second policy for that one, and the saving may disappear.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 tool: annual
 compare: "?type=annual"
 sources:

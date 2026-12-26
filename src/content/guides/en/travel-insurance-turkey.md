@@ -8,6 +8,7 @@ description: Your EHIC or GHIC doesn't work in Turkey. What to check for balloon
 answer: Turkey is outside the EHIC and GHIC system, so hospital bills are yours unless you are insured. Standard travel policies exclude planned treatment, which means hair, dental and cosmetic work and usually its complications. Check balloon flights, scooters and water sports by name.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?destinations=TR"
 image: cappadocia
 sources:

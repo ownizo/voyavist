@@ -8,6 +8,7 @@ description: Plafonds relevés dans des notices de Visa Premier, règle des 90 j
 answer: Une carte haut de gamme peut suffire pour un court séjour en Europe. Pour les États-Unis ou le Canada, son plafond médical d’environ 155 000 € est inférieur à celui de la plupart des contrats que nous avons comparés. Au-delà de 90 jours, l’assistance s’arrête.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Hello bank! : notice d’assistance Visa Premier, mai 2022 (PDF)"
     url: https://m-webservices.hellobank.fr/content/dam/hellobank/rsc/contrib/document/cartes/CG_HB_ASSISTANCE_VISA_PREMIER.pdf

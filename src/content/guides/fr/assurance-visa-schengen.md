@@ -8,6 +8,7 @@ description: Les 30 000 € exigés, les mentions que le consulat cherche sur l�
 answer: Pour un visa Schengen de court séjour, l’assurance doit couvrir au moins 30 000 € de frais médicaux, dans tout l’espace Schengen, pendant toute la durée du séjour, rapatriement compris. Un proche en France peut la payer, mais elle doit être au nom du voyageur.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?type=schengen"
 image: prague
 sources:
@@ -15,6 +16,8 @@ sources:
     url: https://eur-lex.europa.eu/eli/reg/2009/810/oj
   - title: "Union européenne : qu’est-ce que l’ETIAS ?"
     url: https://travel-europe.europa.eu/fr/etias/about-etias/what-is-etias
+  - title: "GTP : calendrier de l’ETIAS selon la Commission européenne, 1er décembre 2026 (en anglais)"
+    url: https://news.gtp.gr/2026/12/23/eu-plans-etias-travel-authorization-launch-for-april-june-2027/
   - title: "Service-Public : assurance maladie d’un étranger en court séjour en France"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F17760
   - title: "Test de disponibilité Voyavist, 25 décembre 2026 (JSON, en anglais)"

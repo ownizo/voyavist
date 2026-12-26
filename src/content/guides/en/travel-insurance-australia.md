@@ -8,11 +8,12 @@ description: Eleven countries have a health agreement with Australia. What it co
 answer: Residents of the UK, Ireland and nine other countries can get some public healthcare in Australia. It does not include evacuation home, and an ambulance is usually billed. Everyone else pays in full. On a working holiday visa, read your visa grant letter and check that the policy covers paid work.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?destinations=AU"
 image: sydney
 sources:
   - title: "Services Australia: reciprocal health care agreements"
-    url: https://www.servicesaustralia.gov.au/reciprocal-health-care-agreements
+    url: https://www.servicesaustralia.gov.au/when-reciprocal-health-care-agreements-apply-and-you-visit-australia?context=22481
   - title: "Australian Department of Home Affairs: adequate health insurance"
     url: https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance
   - title: "GOV.UK: Australia travel advice"

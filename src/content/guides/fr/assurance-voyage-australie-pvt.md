@@ -8,15 +8,16 @@ description: La France n’a pas d’accord de santé avec l’Australie. Vacanc
 answer: La France ne fait pas partie des onze pays ayant un accord de santé avec l’Australie. Sans assurance, vous payez tout. Pour un PVT, vérifiez si votre visa porte la condition 8501, et comparez le plafond du contrat au minimum de 1 000 000 AUD par an recommandé par le gouvernement australien.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?destinations=AU"
 image: sydney
 sources:
   - title: "Services Australia : accords de santé réciproques (en anglais)"
-    url: https://www.servicesaustralia.gov.au/reciprocal-health-care-agreements
+    url: https://www.servicesaustralia.gov.au/when-reciprocal-health-care-agreements-apply-and-you-visit-australia?context=22481
   - title: "Ministère australien de l’Intérieur : assurance santé adéquate (en anglais)"
     url: https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance
   - title: "France Diplomatie : Australie"
-    url: https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/australie/
+    url: https://www.diplomatie.gouv.fr/fr/information-par-pays/australie/conseils-aux-voyageurs-securite
   - title: "Test de disponibilité Voyavist, 25 décembre 2026 (JSON, en anglais)"
     url: https://voyavist.com/data/availability-test-2026-12-25.json
 ---

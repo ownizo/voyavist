@@ -8,12 +8,13 @@ description: Motifs listés ou toutes causes justifiées, barème de l’agence,
 answer: La garantie annulation rembourse les frais que le vendeur garde, si votre motif est prévu au contrat et que vous le prouvez. « Toutes causes justifiées » ne veut pas dire « sans raison ». Avant d’accepter l’option proposée au moment de payer, vérifiez celle de votre carte bancaire.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?cancellation=1"
 sources:
   - title: "Selectra : renoncer à une assurance annulation, règle depuis juin 2026"
     url: https://selectra.info/assurance/actualites/marche/assurance-annulation-voyage-noel-renonciation-30j
   - title: "Légifrance : code des assurances (article L112-10)"
-    url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073984/
+    url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053310592/2026-06-19
   - title: "L’Europe est à vous : voyages à forfait"
     url: https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_fr.htm
   - title: "Test de disponibilité Voyavist, 25 décembre 2026 (JSON, en anglais)"

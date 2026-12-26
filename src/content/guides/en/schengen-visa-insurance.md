@@ -8,6 +8,7 @@ description: The €30,000 rule, the lines a consulate checks on your certificat
 answer: A short-stay Schengen visa needs medical insurance of at least €30,000, valid in the whole Schengen Area for your entire stay, covering emergency care, hospital and repatriation. Travellers who don't need a visa don't need this certificate. ETIAS, planned for 2027, is a separate thing.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?type=schengen"
 image: prague
 sources:
@@ -15,6 +16,8 @@ sources:
     url: https://eur-lex.europa.eu/eli/reg/2009/810/oj
   - title: "European Union: what is ETIAS?"
     url: https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias
+  - title: "GTP: the European Commission's ETIAS timetable of 1 December 2026"
+    url: https://news.gtp.gr/2026/12/23/eu-plans-etias-travel-authorization-launch-for-april-june-2027/
   - title: "Voyavist availability test, 25 December 2026 (JSON)"
     url: https://voyavist.com/data/availability-test-2026-12-25.json
 ---

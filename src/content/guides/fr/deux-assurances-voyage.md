@@ -8,9 +8,10 @@ description: Carte bancaire, option de l’agence, contrat à part. Ce que dit l
 answer: Avoir deux assurances est permis. En droit français, vous devez prévenir chaque assureur de l’existence de l’autre, vous adressez votre demande à celui de votre choix, et le total versé ne dépasse pas votre perte. Un second contrat n’a d’intérêt que s’il couvre ce que le premier laisse de côté.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Légifrance : code des assurances, article L121-4"
-    url: https://www.legifrance.gouv.fr/codes/id/LEGIARTI000032042697/2016-10-01/
+    url: https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006157222
   - title: "Assurup : lecture de l’article L121-4 (décembre 2026)"
     url: https://www.assurup.com/blog/articles/article-l-121-4-code-assurances
   - title: "CCSF : avis sur la multi-assurance, 20 mars 2012 (PDF)"

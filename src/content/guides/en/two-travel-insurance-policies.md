@@ -8,6 +8,7 @@ description: You can hold two policies, but not be paid twice. What three UK omb
 answer: Holding two policies is legal and common, often without knowing it. You choose where to claim first, tell each insurer about the other, and get back your loss once at most. A second policy is useful when it covers something the first leaves out. It rarely pays the first one's excess.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "Financial Ombudsman Service: decision DRN-5018060 (2024, PDF)"
     url: https://www.financial-ombudsman.org.uk/decision/DRN-5018060.pdf

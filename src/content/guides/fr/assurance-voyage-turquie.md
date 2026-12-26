@@ -8,6 +8,7 @@ description: La CEAM ne vaut pas en Turquie et les soins programmés sont exclus
 answer: La carte européenne ne fonctionne pas en Turquie. L’Assurance Maladie peut rembourser des soins urgents, au tarif français seulement. Les contrats de voyage excluent les soins programmés, comme une greffe de cheveux ou des implants dentaires, et le plus souvent leurs complications.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?destinations=TR"
 image: cappadocia
 sources:
@@ -16,7 +17,7 @@ sources:
   - title: "Ameli : vacances à l’étranger, votre prise en charge"
     url: https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/vacances-etranger
   - title: "France Diplomatie : Turquie"
-    url: https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/turquie/
+    url: https://www.diplomatie.gouv.fr/fr/information-par-pays/turquie/conseils-aux-voyageurs-entree-sejour
   - title: "Test de disponibilité Voyavist, 25 décembre 2026 (JSON, en anglais)"
     url: https://voyavist.com/data/availability-test-2026-12-25.json
 ---

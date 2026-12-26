@@ -8,13 +8,14 @@ description: Some insurers accept travellers who have already left. What they wo
 answer: You can sometimes buy cover after leaving, but only for things that have not happened yet, and often after a waiting period. Extending a policy you already have is usually simpler. If you are ill or hurt now, get medical help first; a new policy will not pay for it.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 sources:
   - title: "GOV.UK: foreign travel insurance"
     url: https://www.gov.uk/guidance/foreign-travel-insurance
   - title: "European Commission: European Health Insurance Card"
     url: https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en
   - title: "NHSBSA: help with the UK GHIC and emergency healthcare abroad"
-    url: https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-26798/en-us
+    url: https://www.nhsbsa.nhs.uk/get-healthcare-cover-travelling-abroad/get-temporary-cover-emergency-treatment-abroad-provisional-replacement-certificate
 ---
 
 People get here in three ways: they forgot, their policy is about to run out, or something has just gone wrong. The advice is different for each.

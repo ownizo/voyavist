@@ -8,6 +8,7 @@ description: We ran the same trip at 40, 66, 76 and 86 and counted who still mad
 answer: Age affects who will insure you more than it affects what cover you need. In our test, a French resident going to the United States had 13 offers at 40, 3 at 76 and 2 at 86. A UK resident went from 5 to none. Search with your exact age at departure, and do it before you pay for the trip.
 published: 2026-12-25
 updated: 2026-12-25
+checked: 2026-12-26
 compare: "?ages=70"
 sources:
   - title: "Voyavist availability test, 25 December 2026 (JSON)"
