@@ -9,6 +9,7 @@ const config = JSON.stringify({ lang: locale, intl: INTL[locale], f });
 ---
 <div id="quote" data-config={config} data-home={locale === 'fr' ? 'FR' : 'GB'}>
   <form class="f" novalidate>
+    <fieldset class="types"><legend>{f.type}</legend><div>{Object.entries(f.types).map(([k, v]) => <label><input type="radio" name="type" value={k} checked={k === 'holiday'} /><span>{v}</span></label>)}</div></fieldset>
     <div><label for="q-res">{f.residence}</label><select id="q-res">{list.map((c) => <option value={c.code}>{c.name}</option>)}</select></div>
     <div>
       <label for="q-dest">{f.destination}</label>
@@ -23,7 +24,6 @@ const config = JSON.stringify({ lang: locale, intl: INTL[locale], f });
     <details>
       <summary>{f.more}</summary>
       <div>
-        <div><label for="q-type">{f.type}</label><select id="q-type">{Object.entries(f.types).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
         <label class="check"><input id="q-cancel" type="checkbox" /> {f.cancellation}</label>
         <div data-cost hidden><label for="q-cost">{f.tripCost} (<span data-currency></span>)</label><input id="q-cost" type="number" min="1" inputmode="numeric" /></div>
         <label class="check"><input id="q-sports" type="checkbox" /> {f.sports}</label>

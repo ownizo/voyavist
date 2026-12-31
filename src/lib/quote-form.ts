@@ -14,7 +14,9 @@ export function initQuote(root: HTMLElement) {
   const start = $<HTMLInputElement>('#q-start');
   const end = $<HTMLInputElement>('#q-end');
   const ages = $('.ages');
-  const type = $<HTMLSelectElement>('#q-type');
+  const types = $('.types');
+  const type = form.elements.namedItem('type') as RadioNodeList;
+  const details = $<HTMLDetailsElement>('details');
   const cancel = $<HTMLInputElement>('#q-cancel');
   const cost = $<HTMLInputElement>('#q-cost');
   const sports = $<HTMLInputElement>('#q-sports');
@@ -75,19 +77,27 @@ export function initQuote(root: HTMLElement) {
   const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   start.min = end.min = today;
   const yearFrom = (iso: string) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() + 1); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  // What the type of insurance filled in by itself is undone when the visitor picks another type.
+  let autoEnd = '';
+  let autoCancel = false;
   const sync = () => {
     end.min = start.value || today;
-    if (type.value === 'annual' && start.value && !end.value) end.value = yearFrom(start.value);
-    if (type.value === 'cancellation') cancel.checked = true;
+    if (autoEnd && end.value === autoEnd) end.value = '';
+    autoEnd = '';
+    if (type.value === 'annual' && start.value && !end.value) end.value = autoEnd = yearFrom(start.value);
+    if (type.value === 'cancellation') {
+      if (!cancel.checked) cancel.checked = autoCancel = true;
+      details.open = true; // the trip cost is required
+    } else if (autoCancel) cancel.checked = autoCancel = false;
     $('[data-cost]').hidden = !cancel.checked;
     $('[data-currency]').textContent = CURRENCY[res.value] ?? 'EUR';
   };
   const wanted = q.get('type');
-  if (wanted && [...type.options].some((o) => o.value === wanted)) type.value = wanted;
+  if (wanted && Object.hasOwn(f.types, wanted)) type.value = wanted;
   cancel.checked = q.get('cancellation') === '1';
   sports.checked = q.get('sports') === '1';
-  if (type.value !== 'holiday' || cancel.checked || sports.checked) $<HTMLDetailsElement>('details').open = true;
-  [start, type, cancel, res].forEach((i) => i.addEventListener('change', sync));
+  if (cancel.checked || sports.checked) details.open = true;
+  [start, types, cancel, res].forEach((i) => i.addEventListener('change', sync));
 
   // Country of residence: ?residence=, else the visitor's country, else the site language
   let touched = false;
@@ -172,7 +182,7 @@ export function initQuote(root: HTMLElement) {
     if (!start.value || start.value < today) return fail(f.errors.start, start);
     if (!end.value || end.value < start.value) return fail(f.errors.end, end);
     if (bad) return fail(f.errors.ages, bad);
-    if (cancel.checked && !(Number(cost.value) > 0)) { $<HTMLDetailsElement>('details').open = true; return fail(f.errors.tripCost, cost); }
+    if (cancel.checked && !(Number(cost.value) > 0)) { details.open = true; return fail(f.errors.tripCost, cost); }
     const trip = { residence: res.value, destinations: [...chosen], start: start.value, end: end.value, ages: inputs.map((i) => Number(i.value)), type: type.value, cancellation: cancel.checked, tripCost: cancel.checked ? Number(cost.value) : undefined, sports: sports.checked, lang };
     show('loading');
     try {

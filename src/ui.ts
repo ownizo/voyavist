@@ -68,8 +68,8 @@ const en = {
   },
   form: {
     residence: 'Where do you live?', destination: 'Where are you going?', addDestination: 'Choose a country', remove: 'Remove', start: 'Leaving', end: 'Coming back', ages: 'Age of each traveller', age: 'Age', addTraveller: 'Add a traveller',
-    type: 'Kind of trip', more: 'Cancellation, sports and kind of trip', cancellation: 'Cover cancellation too', tripCost: 'Total cost of the trip, everyone included', sports: 'Cover winter or adventure sports',
-    types: { holiday: 'Holiday or business', annual: 'Several trips in a year', schengen: 'Schengen visa', cancellation: 'Cancellation only', working_holiday: 'Working holiday', study: 'Study or internship', cruise: 'Cruise', mountain: 'Mountain or ski', nomad: 'Remote work abroad' },
+    type: 'Type of insurance', more: 'Cancellation and sports', cancellation: 'Cover cancellation too', tripCost: 'Total cost of the trip, everyone included', sports: 'Cover winter or adventure sports',
+    types: { holiday: 'Holiday or business', annual: 'Annual multi-trip', schengen: 'Schengen visa', cancellation: 'Cancellation only', working_holiday: 'Working holiday', study: 'Study or internship', cruise: 'Cruise', mountain: 'Mountain or ski', nomad: 'Remote work abroad' },
     submit: 'Compare offers', loading: 'Asking the insurers. This can take up to 20 seconds.', edit: 'Change trip', sort: 'Sort by', sortDefault: 'HelloSafe’s order', sortPrice: 'Lowest price', sortMedical: 'Highest medical limit',
     found: '{n} offers for your trip', foundOne: '1 offer for your trip', none: 'No offer for this trip', noneText: 'No insurer on HelloSafe’s panel made an offer for these exact details. Trying without cancellation or sports cover can help. A specialist insurer may still cover you.',
     choose: 'Choose this offer', opening: 'Opening HelloSafe', from: 'from', total: 'total', ipid: 'Summary (IPID)', terms: 'Policy terms', excess: 'excess', included: 'Included', actual: 'Actual costs', unlimited: 'Unlimited', see: 'See terms', yours: 'Not shown: check the terms',
@@ -163,8 +163,8 @@ const fr: UI = {
   },
   form: {
     residence: 'Où habitez-vous ?', destination: 'Où allez-vous ?', addDestination: 'Choisir un pays', remove: 'Retirer', start: 'Départ', end: 'Retour', ages: 'Âge de chaque voyageur', age: 'Âge', addTraveller: 'Ajouter un voyageur',
-    type: 'Type de voyage', more: 'Annulation, sports et type de voyage', cancellation: 'Couvrir aussi l’annulation', tripCost: 'Coût total du voyage, toutes personnes comprises', sports: 'Couvrir les sports d’hiver ou d’aventure',
-    types: { holiday: 'Vacances ou travail', annual: 'Plusieurs voyages dans l’année', schengen: 'Visa Schengen', cancellation: 'Annulation seule', working_holiday: 'PVT', study: 'Études ou stage', cruise: 'Croisière', mountain: 'Montagne ou ski', nomad: 'Télétravail à l’étranger' },
+    type: 'Type d’assurance', more: 'Annulation et sports', cancellation: 'Couvrir aussi l’annulation', tripCost: 'Coût total du voyage, toutes personnes comprises', sports: 'Couvrir les sports d’hiver ou d’aventure',
+    types: { holiday: 'Vacances ou travail', annual: 'Annuelle multivoyage', schengen: 'Visa Schengen', cancellation: 'Annulation seule', working_holiday: 'PVT', study: 'Études ou stage', cruise: 'Croisière', mountain: 'Montagne ou ski', nomad: 'Télétravail à l’étranger' },
     submit: 'Comparer les offres', loading: 'Nous interrogeons les assureurs. Cela peut prendre 20 secondes.', edit: 'Modifier le voyage', sort: 'Trier par', sortDefault: 'Ordre HelloSafe', sortPrice: 'Prix le plus bas', sortMedical: 'Plafond médical le plus élevé',
     found: '{n} offres pour votre voyage', foundOne: '1 offre pour votre voyage', none: 'Aucune offre pour ce voyage', noneText: 'Aucun assureur partenaire de HelloSafe n’a répondu pour ces informations. Essayez sans annulation ou sans option sports. Un assureur spécialisé peut encore vous couvrir.',
     choose: 'Choisir cette offre', opening: 'Ouverture de HelloSafe', from: 'à partir de', total: 'au total', ipid: 'Résumé (IPID)', terms: 'Conditions générales', excess: 'franchise', included: 'Compris', actual: 'Frais réels', unlimited: 'Illimité', see: 'Voir conditions', yours: 'Non indiqué : voir les conditions',
