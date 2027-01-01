@@ -23,6 +23,7 @@ export const GUIDE_SLUGS = {
   cancellation: { en: 'what-cancellation-cover-pays', fr: 'ce-que-paie-la-garantie-annulation' },
   card: { en: 'bank-card-or-policy', fr: 'carte-bancaire-ou-contrat' },
   ski: { en: 'ski-and-mountain-cover', fr: 'assurance-ski-et-montagne' },
+  'adventure-sports': { en: 'adventure-activities-cover', fr: 'assurance-plongee-trek-sports' },
   'two-policies': { en: 'two-travel-insurance-policies', fr: 'deux-assurances-voyage' },
   flights: { en: 'delayed-or-missed-flight', fr: 'vol-retarde-ou-manque' },
   australia: { en: 'travel-insurance-australia', fr: 'assurance-voyage-australie-pvt' },

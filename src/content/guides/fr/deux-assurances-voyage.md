@@ -48,7 +48,7 @@ Il ajoutait un avertissement utile : supprimer un doublon ne doit pas vous laiss
 | Durée | Le premier s’arrête à 90 jours et vous partez plus longtemps |
 | Paiement | Vous n’avez pas réglé le voyage avec la carte |
 | Personnes | Un proche n’est pas couvert par votre carte |
-| Neige, plongée, moto | Le premier les exclut ou les limite |
+| Neige, plongée, moto | Le premier [les exclut ou les limite](guide:adventure-sports) |
 
 Pour lire la notice de votre carte, suivez nos [quatre questions](guide:card).
 

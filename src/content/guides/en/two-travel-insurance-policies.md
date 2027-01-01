@@ -48,7 +48,7 @@ That is the honest argument for a second policy: different cover, not double cov
 | --- | --- |
 | Medical limit | The first is low for your destination |
 | Length of trip | The first stops before you come home |
-| Activities | The first excludes the one you've booked |
+| Activities | The first excludes [the one you've booked](guide:adventure-sports) |
 | Who is covered | The first covers only the account holder |
 | Cancellation | The first leaves it out |
 
