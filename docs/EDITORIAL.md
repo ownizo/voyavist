@@ -3,7 +3,7 @@
 Um tema por execução: um guia em inglês e o equivalente em francês. A fila está em `docs/editorial-queue.json`. Começou a 25/12/2026 e termina a 25/03/2027: um tema por semana, à sexta-feira, cerca de 13 temas no total. Os restantes ficam em reserva.
 
 ## Regra de publicação (desde 02/01/2027)
-A fila semanal passa a ser apenas uma fila de investigação: preparar rascunhos fora de src/content/guides, sem publicar nem acrescentar rotas. Cada novo guia exige leitura e aprovação explícita de Hugo, registada individualmente em src/data/review.ts, com data igual ou posterior à revisão do texto. A build recusa novos guias sem essa aprovação. Os 13 temas já publicados mantêm as URLs e a indicação de revisão pendente; não atribuir retroativamente uma aprovação que não aconteceu. Atualizações de ferramentas baseadas em dados não geram artigos em massa. O observatório só publica novas amostras se a recolha e republicação estiverem autorizadas.
+A fila semanal passa a ser apenas uma fila de investigação: preparar rascunhos fora de src/content/guides, sem publicar nem acrescentar rotas. Cada novo guia exige leitura e aprovação explícita de Hugo, registada individualmente em src/data/review.ts, com data igual ou posterior à revisão do texto. A build recusa novos guias sem essa aprovação. Os 13 temas já publicados, nas duas línguas (26 guias), receberam aprovação editorial explícita de Hugo em 02/01/2027. As versões aprovadas mantêm as URLs. Cada alteração posterior exige nova aprovação. Atualizações de ferramentas baseadas em dados não geram artigos em massa. Hugo autorizou o avanço da recolha e publicação de agregados HelloSafe em 02/01/2027; respeitar o âmbito documentado em docs/OBSERVATORY.md.
 
 ## Passos
 

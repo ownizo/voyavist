@@ -20,7 +20,7 @@ Um guia só mostra "Reviewed by Hugo Gonçalves" depois de ter data em `src/data
 - /observatory e /fr/observatoire publicam os dados históricos existentes, com amostra, data e limites metodológicos.
 - /travel-tools e /fr/outils-voyage dão acesso a ferramentas de cálculo e comparação sem geração de texto por IA.
 - A recolha de novos dados requer autorização de utilização e republicação da HelloSafe. Ver docs/OBSERVATORY.md.
-- Os temas existentes ficam sinalizados como pendentes de revisão enquanto não existir aprovação real; novos guias falham a build sem aprovação.
+- Os 26 guias existentes receberam aprovação explícita em 02/01/2027. Guias novos e versões posteriores falham a build sem aprovação individual.
 
 ## Regras editoriais
 

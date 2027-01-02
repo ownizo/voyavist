@@ -1,0 +1,135 @@
+{
+  "collected_on": "2027-01-02",
+  "method": "One synthetic HelloSafe quote for each scenario; trips start 90 days after collection; offer count with price present; EUR medical limits only where explicitly returned; no premiums or personal data in this dataset.",
+  "rows": [
+    {
+      "residence": "FR",
+      "age": 40,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 13,
+      "medicalLimitsEUR": [
+        300000,
+        150000,
+        80000,
+        300000,
+        250000,
+        500000,
+        300000,
+        500000,
+        500000,
+        500000,
+        300000,
+        600000,
+        300000
+      ]
+    },
+    {
+      "residence": "FR",
+      "age": 66,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 8,
+      "medicalLimitsEUR": [
+        300000,
+        150000,
+        300000,
+        500000,
+        500000,
+        300000,
+        600000,
+        80000
+      ]
+    },
+    {
+      "residence": "FR",
+      "age": 76,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 3,
+      "medicalLimitsEUR": [
+        300000,
+        500000,
+        300000
+      ]
+    },
+    {
+      "residence": "FR",
+      "age": 86,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 2,
+      "medicalLimitsEUR": [
+        300000,
+        500000
+      ]
+    },
+    {
+      "residence": "GB",
+      "age": 40,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 5,
+      "medicalLimitsEUR": [
+        300000,
+        250000,
+        500000,
+        500000,
+        300000
+      ]
+    },
+    {
+      "residence": "GB",
+      "age": 66,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 2,
+      "medicalLimitsEUR": [
+        500000,
+        300000
+      ]
+    },
+    {
+      "residence": "GB",
+      "age": 76,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 1,
+      "medicalLimitsEUR": [
+        300000
+      ]
+    },
+    {
+      "residence": "GB",
+      "age": 86,
+      "destination": "US",
+      "days": 14,
+      "start": "2027-04-02",
+      "end": "2027-04-15",
+      "cancellation": false,
+      "offers": 0,
+      "medicalLimitsEUR": []
+    }
+  ]
+}

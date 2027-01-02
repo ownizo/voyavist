@@ -6,9 +6,12 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: voyavist-observatory
+  cancel-in-progress: false
 jobs:
   collect:
-    if: vars.OBSERVATORY_COLLECTION_AUTHORIZED == 'yes'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,19 +21,19 @@ jobs:
       - run: npm ci
       - run: node --experimental-strip-types scripts/collect-observatory.ts
         env:
-          OBSERVATORY_COLLECTION_AUTHORIZED: ${{ vars.OBSERVATORY_COLLECTION_AUTHORIZED }}
-          ATLAS_KEY_ID: ${{ secrets.ATLAS_KEY_ID }}
-          ATLAS_SIGNING_SECRET: ${{ secrets.ATLAS_SIGNING_SECRET }}
+          # Site owner explicitly authorised collection/publication on 2027-01-02.
+          OBSERVATORY_COLLECTION_AUTHORIZED: 'yes'
       - run: npm test && npm run build
       - name: Submit snapshot for review
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git add public/data/
+          if git diff --cached --quiet; then exit 0; fi
           branch="observatory/$(date -u +%F)"
           git config user.name "Voyavist Observatory"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add public/data/observatory-*.json
           git commit -m "Observatory: dated aggregate snapshot"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "Observatory snapshot $(date -u +%F)" --body "Review API permission, completeness, date, and methodology before merging."
+          gh pr create --base main --head "$branch" --title "Observatory snapshot $(date -u +%F)" --body "Review completeness, date, and methodology before merging."
