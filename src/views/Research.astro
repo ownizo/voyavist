@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AnnualTool from '../components/AnnualTool.astro';
+import FlightTool from '../components/FlightTool.astro';
+import { PAGE_PATHS, pagePath, guidePath, type Locale, type PageKey } from '../routes';
+import { abs, breadcrumbs, orgId } from '../lib/seo';
+import data from '../../public/data/availability-test-2026-12-25.json';
+import { SITE } from '../site';
+const { locale, page } = Astro.props as {locale: Locale; page: PageKey};
+const L = (en: string, fr: string) => locale === 'fr' ? fr : en;
+const m = {
+ tools: [L('Travel insurance tools','Outils d’assurance voyage'), L('Check policy limits, visa requirements, potential exclusions and the cost of cancellation without publishing personal information.','Vérifiez les plafonds, les exigences de visa, les exclusions et les frais d’annulation sans transmettre de données personnelles.')],
+ observatory: [L('Travel insurance observatory','Observatoire de l’assurance voyage'), L('Explore dated HelloSafe panel tests: offer counts, residence, age, trip type and medical limits. See the original data and methodology.','Explorez les tests datés du panel HelloSafe : offres, résidence, âge, type de séjour et plafonds médicaux. Données et méthode accessibles.')],
+ eligibility: [L('Travel insurance eligibility by age and residence','Éligibilité à l’assurance voyage par âge et résidence'), L('Explore the results of a dated availability test, then check live offers for your actual age, residence and trip.','Explorez un test de disponibilité daté puis vérifiez les offres en direct pour votre âge, votre résidence et votre voyage.')],
+ cards: [L('Bank card travel insurance comparison','Comparateur d’assurance voyage de carte bancaire'), L('Compare the medical and cancellation limits, trip duration and excess in two actual insurance notices.','Comparez les plafonds médicaux et d’annulation, la durée de séjour et les franchises de deux notices réelles.')],
+ requirements: [L('Travel insurance requirements and Schengen certificate check','Assurance voyage obligatoire et attestation Schengen'), L('Check official visa rules for Schengen and Australia, then review the details on your insurance certificate.','Vérifiez les règles officielles de visa Schengen et Australie, puis contrôlez les mentions sur votre attestation.')],
+ activities: [L('Sports and adventure travel insurance comparison','Comparateur de garanties sport et aventure'), L('Filter published policy wording examples by activity, depth, altitude and other conditions before purchasing cover.','Filtrez des exemples de clauses par activité, profondeur, altitude et autres conditions avant de souscrire.')],
+ cancelcalc: [L('Trip cancellation cover calculator','Calculateur de capital annulation voyage'), L('Calculate your non-refundable trip cost after confirmed refunds and compare it with a policy cancellation limit.','Calculez les frais de voyage non remboursables après remboursements confirmés et comparez-les au plafond annulation.')],
+ claims: [L('Travel insurance claim checklist','Checklist de dossier de sinistre voyage'), L('Build a practical list of documents to collect after cancellation, baggage loss, medical expenses or a flight disruption.','Préparez les justificatifs pour une annulation, des bagages perdus, des soins ou une perturbation de vol.')]
+} as const;
+type Key = keyof typeof m;
+const key = page as Key;
+const [title, description] = m[key];
+const routes = Object.keys(m) as Key[];
+const dataUrl = '/data/availability-test-2026-12-25.json';
+const us = data.tests.find(x => x.id === 'us-age')!;
+const ageRows = Object.entries(us.residence_FR! as Record<string,number>).map(([age,fr]) => ({age,fr,gb:(us.residence_GB as Record<string,number>)[age]}));
+const snapshots = Object.entries(import.meta.glob('../../public/data/observatory-*.json', {eager:true, import:'default'})).map(([path,value])=>({path:path.split('/').pop()!, data:value as {collected_on:string;rows:{residence:string;age:number;offers:number;start:string;end:string}[]}})).sort((a,b)=>b.data.collected_on.localeCompare(a.data.collected_on));
+const graph: object[] = [breadcrumbs([['Voyavist',pagePath(locale,'home')], ...(key === 'tools' || key === 'observatory' ? [] : [[m.tools[0],pagePath(locale,'tools')] as [string,string]]), [title,pagePath(locale,key)]])];
+if (key === 'observatory') graph.push({'@type':'Dataset','name':title,'description':description,'url':abs(pagePath(locale,key)),'dateCreated':data.collected_on,'temporalCoverage':data.collected_on,'creator':{'@id':orgId},'distribution':{'@type':'DataDownload','contentUrl':abs(dataUrl),'encodingFormat':'application/json'}});
+const reqs = [
+ {id:'schengen',name:L('Schengen short-stay visa application','Demande de visa Schengen de court séjour'),text:L('Article 15 generally requires adequate medical insurance of at least €30,000, covering the whole Schengen area and the relevant stay, including emergency care and medical repatriation. Exemptions and multiple-entry rules apply; consult the consulate.','L’article 15 exige en principe une assurance médicale d’au moins 30 000 €, valable dans tout l’espace Schengen pendant le séjour concerné, avec soins urgents et rapatriement médical. Des exemptions et règles de visa multiple s’appliquent : consultez le consulat.'),url:'https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A02009R0810-20240611'},
+ {id:'au',name:L('Australia — visa condition 8501','Australie — condition de visa 8501'),text:L('If this condition is on your visa, maintain adequate health insurance throughout your stay. Check the actual visa grant letter or VEVO; not every visa has this condition.','Si cette condition figure sur votre visa, maintenez une assurance santé adéquate pendant tout le séjour. Consultez la décision de visa ou VEVO : cette condition ne concerne pas tous les visas.'),url:'https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/adequate-health-insurance'},
+ {id:'other',name:L('Other trip or visa','Autre voyage ou visa'),text:L('We do not have a verified rule for this situation. Look up the official immigration or consular website for your nationality, destination and visa type. A visa waiver is not proof of health cover.','Nous n’avons pas de règle vérifiée pour cette situation. Consultez le site officiel de l’immigration ou du consulat selon votre nationalité, destination et type de visa. Une dispense de visa ne constitue pas une couverture santé.'),url:'https://www.gov.uk/foreign-travel-advice'}
+];
+const cert = [L('All names match passports','Les noms correspondent aux passeports'),L('Territory covers the whole Schengen area','Tout l’espace Schengen est couvert'),L('Dates meet the consulate requirement','Les dates répondent aux exigences du consulat'),L('At least €30,000 in medical cover','Au moins 30 000 € de garantie médicale'),L('Emergency treatment, hospital care, medical repatriation and death covered','Soins urgents, hospitalisation, rapatriement médical et décès couverts'),L('Insurer, policy number and assistance details are visible','Assureur, numéro de contrat et assistance indiqués')];
+const sports = [
+ ['Diving / Plongée','AA (UK): 18 m','ERGO (UK): 30 m','World Nomads (UK): 30 m'],
+ ['Trekking / Randonnée','AA (UK): 2,500 m','ERGO (UK): <2,500 m','World Nomads (UK): 3,000 m'],
+ ['Rafting','AA (UK): grade 2','ERGO (UK): grade 3','World Nomads (UK): grades 1–3'],
+ ['Bungee / Saut à l’élastique',L('AA: standard','AA : standard'),L('ERGO: standard','ERGO : standard'),L('World Nomads: upgrade','World Nomads : option')],
+ ['Quad / ATV',L('AA: excluded','AA : exclu'),L('ERGO: excluded','ERGO : exclu'),L('World Nomads: excluded','World Nomads : exclu')]
+];
+const sportDocs = [['AA (Feb 2026)','https://www.theaa.com/media/the-aa/pdf/insurance/aa-travel-insurance-policy-wording-msm-202602.pdf'],['ERGO (Jul 2026)','https://www.holidayextras.com/images/groups/insurancemagenta/pdf/policy_wording/ERGOBackpacker0726.pdf'],['World Nomads UK','https://www.worldnomads.com/uk/help/insurance/buying-travel-insurance/cover-for-activities-sports-and-adventures']];
+sportDocs[1][1] = 'https://www.holidayextras.com/images/groups/insurancemagenta/policy_wording/ERGOBackpacker0726.pdf';
+const claims = [
+ [L('All claims','Tous les sinistres'),[L('Policy number and insurer contact','Numéro de contrat et contact assureur'),L('Travel booking and dates','Réservation et dates du voyage'),L('Receipts, payment evidence and chronology','Factures, justificatifs et chronologie'),L('Check notification deadline and required format','Vérifier le délai de déclaration et le format')]],
+ [L('Cancellation','Annulation'),[L('Cancellation confirmation and reason evidence','Confirmation d’annulation et justificatif du motif'),L('Supplier refund statement','Justificatif de remboursement du prestataire')]],
+ [L('Medical expenses','Frais médicaux'),[L('Medical report, itemised invoices, payment proof','Rapport médical, factures détaillées et paiements'),L('Assistance authorisation if required; do not delay emergency care','Accord assistance si nécessaire ; ne retardez pas les soins urgents')]],
+ [L('Baggage','Bagages'),[L('Carrier report (PIR), tags and receipts','Rapport transporteur (PIR), étiquettes et factures'),L('Police report where relevant','Déclaration de police si pertinente')]],
+ [L('Flight disruption','Perturbation de vol'),[L('Boarding pass, notices and actual arrival time','Carte d’embarquement, notifications et arrivée réelle'),L('Airline claim and response, expense receipts','Demande à la compagnie, réponse et justificatifs')]]
+] as const;
+const compare = pagePath(locale,'compare');
+const sourcePolicy = L('Documented examples, not current guarantees. Check the exact policy version, other exclusions and liability separately.','Exemples documentés, pas de garantie actuelle. Vérifiez la version exacte, les autres exclusions et la responsabilité civile séparément.');
+---
+<Layout locale={locale} title={title+' | Voyavist'} description={description} alternates={PAGE_PATHS[key]} graph={graph}>
+ <header class="sea pad"><h1>{title}</h1><p class="lead" style="margin-top:16px">{description}</p></header>
+ <section class="pad research-body">
+ {key === 'tools' && <>
+  <div class="research-grid">{routes.filter(k => k !== 'tools').map(k => <a href={pagePath(locale,k)}><h2 style="font-size:1.2rem">{m[k][0]}</h2><p>{m[k][1]}</p></a>)}</div>
+  <h2>{L('Calculate using your own quotes','Calculez à partir de vos propres devis')}</h2>
+  <AnnualTool locale={locale}/><FlightTool locale={locale}/>
+  <p class="small">{L('The flight tool is an estimate, not a compensation decision.','L’outil de vol est une estimation, pas une décision d’indemnisation.')} <a href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/">{L('Official EU passenger rights','Droits officiels des passagers UE')}</a>.</p>
+ </>}
+ {key === 'observatory' && <>
+  <div class="note"><strong>{L('Snapshot: 25 December 2026','Instantané : 25 décembre 2026')}</strong><p>{L('One live HelloSafe search per scenario, offers returned with a price. No premiums, personal information or claim outcomes. This is a sample of one panel on one date, not the whole market or a guarantee of acceptance.','Une recherche HelloSafe en direct par scénario, offres avec prix retourné. Ni primes, ni données personnelles, ni résultats de sinistres. Échantillon d’un panel à une date donnée, pas le marché entier ni une garantie d’acceptation.')}</p></div>
+  <h2>{L('Same US trip, different ages and residence','Même séjour aux États-Unis, âges et résidences différents')}</h2>
+  <p>{L('5–18 April 2027, one traveller, no cancellation cover. Offer counts below include zero results.','5–18 avril 2027, un voyageur, sans annulation. Les résultats nuls sont inclus.')}</p>
+  <div class="research-table"><table><caption>{L('Offers returned by the HelloSafe panel','Offres retournées par le panel HelloSafe')}</caption><thead><tr><th scope="col">{L('Age','Âge')}</th><th scope="col">{L('France residence','Résidence France')}</th><th scope="col">{L('UK residence','Résidence Royaume-Uni')}</th></tr></thead><tbody>{ageRows.map(r=><tr><th scope="row">{r.age}</th><td><span class="research-bars"><strong>{r.fr}</strong><span aria-hidden="true" class="bar" style={`--bar:${r.fr/13*100}%`}></span></span></td><td><span class="research-bars"><strong>{r.gb}</strong><span aria-hidden="true" class="bar gb" style={`--bar:${r.gb/13*100}%`}></span></span></td></tr>)}</tbody></table></div>
+  <h2>{L('Other tested scenarios','Autres scénarios testés')}</h2>
+  <div class="research-table"><table><thead><tr><th>{L('Scenario','Scénario')}</th><th>{L('Offers','Offres')}</th></tr></thead><tbody>
+  <tr><td>{L('US, French resident aged 40, cancellation requested (€3,000 trip)','États-Unis, résident français de 40 ans, avec annulation (voyage de 3 000 €)')}</td><td>{data.tests.find(x=>x.id==='us-cancellation')?.offers as number}</td></tr>
+  <tr><td>{L('Annual, France resident age 40 / 76, Spain and US','Annuel, résident français 40 / 76 ans, Espagne et États-Unis')}</td><td>{Object.values(data.tests.find(x=>x.id==='annual')?.offers ?? {}).join(' / ')}</td></tr>
+  {([['ski-italy', L('Italy ski, France age 40','Ski Italie, France 40 ans')],['australia-holiday',L('Australia holiday, France age 40','Vacances Australie, France 40 ans')],['australia-whv',L('Australia working holiday, France age 27','PVT Australie, France 27 ans')],['turkey',L('Turkey, France age 40','Turquie, France 40 ans')],['schengen',L('Schengen visa, India age 35','Visa Schengen, Inde 35 ans')]] as const).map(([id,name])=><tr><td>{name}</td><td>{data.tests.find(x=>x.id===id)?.offers as number}</td></tr>)}
+  </tbody></table></div>
+  <h2>{L('Medical cover in the age test (France)','Plafonds médicaux du test par âge (France)')}</h2>
+  <div class="research-table"><table><thead><tr><th>{L('Age','Âge')}</th><th>{L('Minimum returned limit','Plafond minimal observé')}</th><th>{L('Maximum returned limit','Plafond maximal observé')}</th></tr></thead><tbody>{Object.entries(us.medical_limits_eur_FR!).map(([age,limits])=><tr><td>{age}</td><td>{new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.min(...limits))}</td><td>{new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.max(...limits))}</td></tr>)}</tbody></table></div>
+  <p><a class="btn line" href={dataUrl} download>{L('Download original JSON data','Télécharger les données JSON')}</a> <a href={pagePath(locale,'about')+'#method'}>{L('Editorial method','Méthode éditoriale')}</a></p>
+  {snapshots.length>0 && <><h2>{L('Subsequent snapshots','Instantanés ultérieurs')}</h2><p>{L('Different travel dates and seasonality limit direct comparison. All scenarios remain samples of one panel.','Les dates et la saisonnalité limitent la comparaison directe. Tous les scénarios restent des échantillons d’un panel.')}</p>{snapshots.map(s=><section class="research-card"><h3>{s.data.collected_on}</h3><div class="research-table"><table><thead><tr><th>{L('Residence','Résidence')}</th><th>{L('Age','Âge')}</th><th>{L('Trip','Voyage')}</th><th>{L('Offers','Offres')}</th></tr></thead><tbody>{s.data.rows.map(r=><tr><td>{r.residence}</td><td>{r.age}</td><td>{r.start} – {r.end}</td><td>{r.offers}</td></tr>)}</tbody></table></div><a href={'/data/'+s.path} download>{L('Download data','Télécharger les données')}</a></section>)}</>}
+  <p>{L('New snapshots will be added when collection and republication are authorised. A zero result is not a market-wide refusal.','De nouveaux instantanés seront ajoutés lorsque la collecte et la republication seront autorisées. Un résultat nul n’est pas un refus de tout le marché.')}</p>
+ </>}
+ {key === 'eligibility' && <>
+  <div class="tool research-card" id="elig" data-fr={locale==='fr'?'1':'0'} data-compare={compare} data-rows={JSON.stringify(ageRows)}>
+   <form>
+    <div class="two"><div><label for="elig-res">{L('Residence','Résidence')}</label><select id="elig-res" name="res"><option value="FR">{L('France','France')}</option><option value="GB">{L('United Kingdom','Royaume-Uni')}</option><option value="other">{L('Other country','Autre pays')}</option></select></div><div><label for="elig-age">{L('Exact age','Âge exact')}</label><input id="elig-age" name="age" type="number" min="0" max="120" required value="66"/></div></div>
+    <button class="btn" type="submit">{L('Check recorded data','Vérifier les données du test')}</button>
+    <p class="out" aria-live="polite"></p><a data-live class="btn line" href={compare}>{L('Check live offers for your trip','Voir les offres en direct pour votre voyage')}</a>
+   </form>
+  </div>
+  <p>{L('Historical example only: two weeks in the United States, test dated 25 December 2026. Other ages and residence countries were not tested in this scenario. We do not interpolate or predict eligibility.','Exemple historique uniquement : deux semaines aux États-Unis, test du 25 décembre 2026. Les autres âges et résidences n’ont pas été testés dans ce scénario. Nous n’extrapolons pas l’éligibilité.')}</p>
+  <a href={pagePath(locale,'observatory')}>{L('All observed results and methodology','Tous les résultats observés et méthode')}</a>
+ </>}
+ {key === 'cards' && <>
+  <div class="note"><strong>LCL Visa Premier — {L('published example','exemple publié')}</strong><p>{L('LCL’s published explanation describes up to €155,000 medical assistance and the first 90 days of a trip. It also distinguishes assistance based on holding the card from insurance requiring an eligible payment. These are not universal Visa Premier terms.','LCL indique jusqu’à 155 000 € de frais médicaux et les 90 premiers jours du voyage, en distinguant l’assistance liée à la détention de la carte et l’assurance liée au paiement éligible. Ces conditions ne sont pas universelles.')}</p><a href="https://www.lcl.fr/mag/loisirs-vacances/que-couvre-lassurance-voyage-de-la-carte-visa-premier">{L('LCL official explanation','Explication officielle LCL')}</a></div>
+  <div class="tool" id="card-tool" data-fr={locale==='fr'?'1':'0'}>
+   <form><label for="card-days">{L('Trip duration (days)','Durée du voyage (jours)')}</label><input id="card-days" name="days" type="number" min="1" value="14" required/>
+   <div class="research-grid">{[L('Card / policy A','Carte / contrat A'), L('Policy B','Contrat B')].map((name,i)=><div class="research-card"><h3>{name}</h3>{[[L('Medical limit','Plafond médical'),'medical'],[L('Maximum trip days','Durée maximale du voyage'),'max'],[L('Cancellation limit','Plafond annulation'),'cancel'],[L('Medical excess','Franchise médicale'),'excess']].map(([label,field])=><div style="margin-top:12px"><label for={`card-${i}-${field}`}>{label}</label><input id={`card-${i}-${field}`} name={`${i}-${field}`} inputmode="decimal" type="number" min="0" step="any" placeholder={L('From your contract','Selon votre contrat')}/></div>)}</div>)}</div>
+   <button class="btn" type="submit">{L('Compare entered limits','Comparer les plafonds saisis')}</button><p class="out" aria-live="polite"></p></form>
+  </div>
+  <p>{L('Use one currency across both columns. A higher limit does not mean you are covered: verify age, eligible payment, residence, medical exclusions and activities. Values are not saved.','Utilisez la même devise. Un plafond supérieur ne garantit pas votre couverture : vérifiez âge, paiement éligible, résidence, exclusions médicales et activités. Les valeurs ne sont pas conservées.')}</p>
+  <a href={guidePath(locale,'card')}>{L('How to read your card booklet','Comment lire la notice de carte')}</a>
+ </>}
+ {key === 'requirements' && <>
+  <div class="tool" id="req-tool"><label for="req-select">{L('Type of trip or visa','Type de voyage ou visa')}</label><select id="req-select">{reqs.map(r=><option value={r.id}>{r.name}</option>)}</select>{reqs.map((r,i)=><section data-req={r.id} hidden={i!==0}><p>{r.text}</p><a href={r.url}>{L('Official source','Source officielle')}</a></section>)}</div>
+  <h2>{L('Schengen insurance certificate checklist','Checklist attestation d’assurance Schengen')}</h2>
+  <div class="tool checklist" data-fr={locale==='fr'?'1':'0'}><div class="research-checks">{cert.map(t=><label><input type="checkbox"/>{t}</label>)}</div><p class="out" aria-live="polite"></p><p class="small">{L('This checklist cannot approve a visa or verify your document. The consulate makes the decision.','Cette checklist ne valide ni le visa ni votre document. Le consulat décide.')}</p></div>
+  <a class="btn" href={compare+'?type=schengen'}>{L('Compare Schengen visa offers','Comparer les offres visa Schengen')}</a>
+  <p><a href={guidePath(locale,'schengen')}>{L('Detailed Schengen guide','Guide Schengen détaillé')}</a> · <a href={guidePath(locale,'australia')}>{L('Australia guide','Guide Australie')}</a></p>
+ </>}
+ {key === 'activities' && <>
+  <p class="note">{sourcePolicy} {L('Source dates and interpretation are recorded in our guide of 1 January 2027. These UK products may not be available in France.','Les dates et l’interprétation sont consignées dans notre guide du 1er janvier 2027. Ces contrats britanniques peuvent ne pas être disponibles en France.')}</p>
+  <div class="tool" id="sports-filter"><label for="sport-choice">{L('Activity','Activité')}</label><select id="sport-choice"><option value="all">{L('All activities','Toutes les activités')}</option>{sports.map((s,i)=><option value={String(i)}>{s[0]}</option>)}</select>
+   <div class="research-table"><table><thead><tr><th>{L('Activity','Activité')}</th><th>AA UK</th><th>ERGO UK</th><th>World Nomads UK</th></tr></thead><tbody>{sports.map((s,i)=><tr data-sport={i}>{s.map((v,j)=>j===0?<th scope="row">{v}</th>:<td>{v}</td>)}</tr>)}</tbody></table></div>
+  </div>
+  <h2>{L('Documents behind the examples','Documents sources')}</h2><ul>{sportDocs.map(([name,url])=><li><a href={url}>{name}</a></li>)}</ul>
+  <p><a href={guidePath(locale,'adventure-sports')}>{L('Read activity clauses in detail','Lire les clauses d’activité en détail')}</a> · <a href={guidePath(locale,'ski')}>{L('Ski cover','Assurance ski')}</a></p>
+  <a class="btn" href={compare+'?sports=1'}>{L('Compare offers with sports selected','Comparer avec option sports')}</a>
+ </>}
+ {key === 'cancelcalc' && <>
+  <div class="tool" id="cancel-tool" data-fr={locale==='fr'?'1':'0'}>
+   <form>{[[L('Total prepaid trip cost','Coût prépayé total du voyage'),'total'],[L('Confirmed refundable amount','Montant remboursable confirmé'),'refund'],[L('Existing cancellation limit for the same travellers','Plafond annulation existant pour les mêmes voyageurs'),'limit']].map(([label,name])=><div><label for={`can-${name}`}>{label}</label><input id={`can-${name}`} name={name} type="number" inputmode="decimal" min="0" step="0.01" value={name==='total'?'':'0'} required/></div>)}
+   <button class="btn" type="submit">{L('Calculate non-refundable exposure','Calculer les frais non remboursables')}</button><p class="out" aria-live="polite"></p></form>
+  </div>
+  <p>{L('Enter amounts in the same currency. This arithmetic does not establish a right to reimbursement: exclusions, excesses, per-person limits and eligible reasons still apply.','Saisissez les montants dans la même devise. Ce calcul ne crée aucun droit à indemnisation : exclusions, franchises, plafonds par personne et motifs garantis s’appliquent.')}</p><a href={guidePath(locale,'cancellation')}>{L('What cancellation cover actually pays','Ce que paie réellement l’annulation')}</a>
+ </>}
+ {key === 'claims' && <>
+  <div class="tool checklist" data-fr={locale==='fr'?'1':'0'}>{claims.map(([heading,items])=><fieldset style="border:0;padding:12px 0"><legend><strong>{heading}</strong></legend><div class="research-checks">{items.map(text=><label><input type="checkbox"/>{text}</label>)}</div></fieldset>)}<p class="out" aria-live="polite"></p><button type="button" class="btn line" data-print>{L('Print checklist','Imprimer la checklist')}</button></div>
+  <p>{L('Not every insurer requires every document. Report the incident promptly, follow the contract and contact the insurer’s assistance team; keep originals. Never delay urgent medical treatment.','Chaque assureur a ses propres exigences. Déclarez rapidement, suivez le contrat et contactez l’assistance ; conservez les originaux. Ne retardez jamais un soin urgent.')}</p>
+  <a href={guidePath(locale,'flights')}>{L('Flight claims guide','Guide des perturbations de vol')}</a> · <a href={guidePath(locale,'two-policies')}>{L('Two policies on one trip','Deux contrats pour un voyage')}</a>
+ </>}
+ <div class="research-grid">{routes.filter(k=>k!==key&&['tools','observatory'].includes(k)).map(k=><a href={pagePath(locale,k)}><h3>{m[k][0]}</h3><p>{m[k][1]}</p></a>)}</div>
+ <p class="small">{L('Voyavist is a marketing platform, not an insurance intermediary. Tools provide general information only. Policy documents prevail.','Voyavist est une plateforme marketing, pas un intermédiaire d’assurance. Les outils délivrent des informations générales. Les conditions du contrat prévalent.')}</p>
+ <a class="btn" href={compare}>{L('Compare live offers','Comparer les offres en direct')}</a>
+ </section>
+</Layout>
+<script>
+ import { initResearch } from '../lib/research-client';
+ initResearch();
+</script>

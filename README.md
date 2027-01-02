@@ -16,6 +16,12 @@ Astro 6, Netlify Functions e Netlify Blobs. `npm install`, `npm run dev`, `npm t
 
 Um guia só mostra "Reviewed by Hugo Gonçalves" depois de ter data em `src/data/review.ts`. Ler primeiro, pôr a data depois.
 
+## Observatório e ferramentas
+- /observatory e /fr/observatoire publicam os dados históricos existentes, com amostra, data e limites metodológicos.
+- /travel-tools e /fr/outils-voyage dão acesso a ferramentas de cálculo e comparação sem geração de texto por IA.
+- A recolha de novos dados requer autorização de utilização e republicação da HelloSafe. Ver docs/OBSERVATORY.md.
+- Os temas existentes ficam sinalizados como pendentes de revisão enquanto não existir aprovação real; novos guias falham a build sem aprovação.
+
 ## Regras editoriais
 
 - Uma pergunta, um guia. Os testes falham com mais de 24 guias por língua, com textos ou títulos repetidos entre guias, ou com links internos partidos. A publicação semanal está descrita em `docs/EDITORIAL.md`.

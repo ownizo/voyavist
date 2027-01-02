@@ -12,8 +12,8 @@ const ui = t(locale);
 const path = alternates?.[locale] ?? '/404';
 const other: Locale = locale === 'en' ? 'fr' : 'en';
 const otherPath = alternates?.[other] ?? pagePath(other, 'home');
-const links = [['compare', ui.nav.compare], ['guides', ui.nav.guides], ['about', ui.nav.about]] as const;
-const current = (p: string) => (path === p || (p === pagePath(locale, 'guides') && path.startsWith(p + '/')) ? 'page' : undefined);
+const links = [['compare', ui.nav.compare], ['tools', ui.nav.tools], ['observatory', ui.nav.observatory], ['guides', ui.nav.guides], ['about', ui.nav.about]] as const;
+const current = (p: string) => (path === p || ((p === pagePath(locale, 'guides') || p === pagePath(locale, 'tools')) && path.startsWith(p + '/')) ? 'page' : undefined);
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, ...graph] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>

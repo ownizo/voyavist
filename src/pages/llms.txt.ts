@@ -15,7 +15,7 @@ ${SITE.name} is run by ${OPERATOR.name} (Portugal). It is not an insurer or an i
 
 ## Tools
 
-- [Compare offers](${SITE.url}${pagePath('en', 'compare')}): live offers for one trip
+- [Travel tools](${SITE.url}${pagePath('en', 'tools')}): interactive policy checks\n- [Observatory](${SITE.url}${pagePath('en', 'observatory')}): dated availability tests and methodology\n- [Compare offers](${SITE.url}${pagePath('en', 'compare')}): live offers for one trip
 - [MCP server](${SITE.url}/mcp): Streamable HTTP, no authentication. Tools: search_travel_insurance, compare_offers, get_offer_details, list_guides, read_guide
 - [Test data](https://voyavist.com/data/availability-test-2026-12-25.json): trips, offer counts and medical limits behind the guides
 
