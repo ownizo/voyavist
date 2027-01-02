@@ -45,6 +45,16 @@ const graph = [{ '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.n
       <p class="small" style="margin-top:22px">{h.testNote}</p>
     </div>
   </section>
+  <section class="pad research-home">
+    <h2>{locale === 'fr' ? 'Comprendre les garanties avant de souscrire' : 'Understand the cover before you buy'}</h2>
+    <p class="lead">{locale === 'fr' ? 'Nos outils comparent les limites et les clauses. Notre observatoire publie les résultats datés de nos tests, sans extrapoler à tout le marché.' : 'Use our tools to compare policy limits and wording. Our observatory publishes dated test results without extrapolating to the whole market.'}</p>
+    <div class="research-grid">
+      <a href={pagePath(locale, 'observatory')}><h3>{ui.nav.observatory}</h3><p>{locale === 'fr' ? 'Données par âge, résidence et type de voyage.' : 'Offer counts by age, residence and trip type.'}</p></a>
+      <a href={pagePath(locale, 'cards')}><h3>{locale === 'fr' ? 'Assurance de carte bancaire' : 'Bank card insurance'}</h3><p>{locale === 'fr' ? 'Comparez les plafonds et la durée avec votre contrat.' : 'Compare policy limits and trip duration.'}</p></a>
+      <a href={pagePath(locale, 'requirements')}><h3>{locale === 'fr' ? 'Assurance obligatoire' : 'Insurance requirements'}</h3><p>{locale === 'fr' ? 'Règles de visa et contrôle de l’attestation.' : 'Visa rules and certificate checklist.'}</p></a>
+    </div>
+    <a class="btn line" href={pagePath(locale, 'tools')}>{locale === 'fr' ? 'Tous les outils' : 'All travel tools'}</a>
+  </section>
   <section class="land pad">
     <h2>{h.howTitle}</h2>
     <div class="three">{h.how.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>

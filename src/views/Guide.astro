@@ -23,8 +23,9 @@ const graph = [
   { '@type': 'Article', headline: d.title, description: d.description, inLanguage: locale, url: abs(path), mainEntityOfPage: abs(path), datePublished: iso(d.published), dateModified: iso(d.updated), image: SITE.url + (d.image ? PHOTOS[d.image].src : `/brand/og-${locale}.png`), author: { '@id': orgId }, editor: person(locale), publisher: { '@id': orgId }, citation: d.sources.map((s) => s.url) },
   breadcrumbs([['Voyavist', pagePath(locale, 'home')], [ui.nav.guides, pagePath(locale, 'guides')], [d.title, path]])
 ];
+const related: Partial<Record<GuideKey, import('../routes').PageKey>> = { 'after-65': 'eligibility', card: 'cards', schengen: 'requirements', 'adventure-sports': 'activities', ski: 'activities', cancellation: 'cancelcalc', flights: 'claims', annual: 'tools', australia: 'requirements', turkey: 'requirements', abroad: 'eligibility', medical: 'cards', 'two-policies': 'claims' };
 const [before, after] = g.editor.split('{name}');
-const reviewLine = reviewed && g.reviewed.replace('{name}', EDITOR.name).replace('{date}', longDate(reviewed, locale));
+const reviewLine = reviewed && reviewed >= iso(d.updated) && g.reviewed.replace('{name}', EDITOR.name).replace('{date}', longDate(reviewed, locale));
 ---
 <Layout locale={locale} title={n(d.seoTitle ?? d.title)} description={n(d.description)} type="article" graph={graph}
   alternates={{ en: guidePath('en', key), fr: guidePath('fr', key) }}>
@@ -35,7 +36,7 @@ const reviewLine = reviewed && g.reviewed.replace('{name}', EDITOR.name).replace
         <img src="/images/hugo-goncalves-112.jpg" alt="" width="56" height="56" />
         <div>
           <p><b>{g.publisher}</b><span>{before}<a href={pagePath(locale, 'editor')} rel="author">{EDITOR.name}</a>{after}</span></p>
-          <p>{d.checked && <time datetime={iso(d.checked)}>{g.checked.replace('{date}', longDate(d.checked, locale))}</time>}<time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time>{reviewLine && <span>{reviewLine}</span>}</p>
+          <p>{d.checked && <time datetime={iso(d.checked)}>{g.checked.replace('{date}', longDate(d.checked, locale))}</time>}<time datetime={iso(d.updated)}>{g.updated.replace('{date}', longDate(d.updated, locale))}</time>{reviewLine ? <span>{reviewLine}</span> : <span>{locale === 'fr' ? 'Relecture éditoriale en attente' : 'Editorial review pending'}</span>}</p>
         </div>
       </div>
     </header>
@@ -56,6 +57,7 @@ const reviewLine = reviewed && g.reviewed.replace('{name}', EDITOR.name).replace
       <aside><div>
         <h2>{g.cta}</h2><p>{g.ctaText}</p>
         <a class="btn" href={pagePath(locale, 'compare') + d.compare}>{g.ctaButton}</a>
+        {related[key] && <p style="margin-top:18px"><a href={pagePath(locale, related[key]!)}><b>{locale === 'fr' ? 'Outil associé' : 'Related interactive tool'}</b></a></p>}
         <p style="margin-top:18px"><span class="small">{g.next}</span><br /><a href={guidePath(locale, next.data.key as GuideKey)}><b>{n(next.data.title)}</b></a></p>
       </div></aside>
     </div>

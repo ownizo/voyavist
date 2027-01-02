@@ -1,0 +1,36 @@
+name: Observatory data collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 8 1 * *'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  collect:
+    if: vars.OBSERVATORY_COLLECTION_AUTHORIZED == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --experimental-strip-types scripts/collect-observatory.ts
+        env:
+          OBSERVATORY_COLLECTION_AUTHORIZED: ${{ vars.OBSERVATORY_COLLECTION_AUTHORIZED }}
+          ATLAS_KEY_ID: ${{ secrets.ATLAS_KEY_ID }}
+          ATLAS_SIGNING_SECRET: ${{ secrets.ATLAS_SIGNING_SECRET }}
+      - run: npm test && npm run build
+      - name: Submit snapshot for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="observatory/$(date -u +%F)"
+          git config user.name "Voyavist Observatory"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public/data/observatory-*.json
+          git commit -m "Observatory: dated aggregate snapshot"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Observatory snapshot $(date -u +%F)" --body "Review API permission, completeness, date, and methodology before merging."

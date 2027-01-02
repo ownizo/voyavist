@@ -2,13 +2,13 @@ import type { Locale } from './routes';
 
 const en = {
   skip: 'Skip to content',
-  nav: { compare: 'Compare', guides: 'Guides', about: 'About', menu: 'Menu', quote: 'Compare offers' },
+  nav: { compare: 'Compare', guides: 'Guides', tools: 'Tools', observatory: 'Observatory', about: 'About', menu: 'Menu', quote: 'Compare offers' },
   langName: 'English',
   notice: 'Voyavist is a marketing site for the HelloSafe comparison. We don’t sell insurance.',
   home: {
-    title: 'Voyavist - see which insurers will cover your trip',
+    title: 'Compare Travel Insurance Online | Voyavist',
     description: 'Compare travel insurance offers for your exact age, country and dates. Offers come live from HelloSafe, and our guides show what we found when we tested real trips.',
-    h1: 'See which insurers will cover your trip',
+    h1: 'Compare travel insurance for your trip',
     lead: 'Not every policy takes every traveller. Enter your real age, country and dates, and see only the offers open to you.',
     formTitle: 'Your trip',
     testTitle: 'Same trip, different age',
@@ -29,7 +29,7 @@ const en = {
     paid: 'How we’re paid: HelloSafe gives us a commission when you buy. You pay the same price as on HelloSafe.'
   },
   compare: {
-    title: 'Compare travel insurance for your trip | Voyavist',
+    title: 'Live travel insurance quotes | Voyavist',
     description: 'Live travel insurance offers for your age, country of residence, destinations and dates. See the medical limit, excess and policy documents before you buy.',
     h1: 'Compare offers for your trip',
     lead: 'Use the traveller’s true age and country of residence. Both decide which policies are open to you.',
@@ -81,7 +81,7 @@ const en = {
   tools: {
     annual: { title: 'Annual or single trip: your sum', annual: 'Price of the annual policy', max: 'Most days allowed per trip', trips: 'Your trips this year', price: 'Single-trip price', days: 'Days', add: 'Add a trip', remove: 'Remove', empty: 'Enter the annual price and at least one trip.', annualWins: 'The annual policy costs {a} less than separate policies.', singleWins: 'Separate policies cost {a} less.', equal: 'Both cost the same.', tooLong: 'Trips longer than the annual limit: {n}. We added a separate policy for them to the annual side.', note: 'Prices stay in your browser. Compare policies with the same cover.' },
     flight: { title: 'Do EU flight rules apply?', from: 'Your flight leaves from', to: 'and lands in', carrier: 'The airline is based in', eu: 'the EU*', other: 'another country', what: 'What happened', late: 'Arrived 3 hours late or more', short: 'Arrived less than 3 hours late', cancelled: 'Cancelled less than 14 days before', distance: 'Distance to your final destination', d1: 'Up to 1,500 km', d2: '1,500 to 3,500 km', d3: 'Over 3,500 km', cause: 'Reason given', c1: 'Technical, crew or not known', c2: 'Storm, air traffic control or security', check: 'Check',
-      no: 'EU rules probably don’t apply to this flight. Flights to or from the UK have similar UK rules. Otherwise look at the airline’s terms and your policy.', yes: 'EU rules may apply. Possible compensation: {a} per person. You are also owed care while you wait.', care: 'EU rules may apply, but compensation is not usually due. You are still owed food, drink and a hotel if you wait overnight.', note: '*Includes Iceland, Norway and Switzerland. A guide, not a decision. A rerouting that arrives close to the original time can reduce or remove compensation on a cancelled flight.' }
+      no: 'EU rules probably don’t apply to this flight. Flights to or from the UK have similar UK rules. Otherwise look at the airline’s terms and your policy.', yes: 'EU rules may apply. Maximum potential compensation: {a} per person before any applicable reduction. Care obligations depend on the disruption.', care: 'EU rules may apply, but compensation is not usually due. You are still owed food, drink and a hotel if you wait overnight.', note: '*Includes Iceland, Norway and Switzerland. A guide, not a decision. A rerouting may reduce or remove cancellation compensation; some long-haul delays between 3 and 4 hours may qualify for half the displayed maximum. Check the official rules.' }
   },
   about: {
     title: 'About Voyavist: who runs it and how it is paid',
@@ -97,13 +97,13 @@ type UI = typeof en;
 
 const fr: UI = {
   skip: 'Aller au contenu',
-  nav: { compare: 'Comparer', guides: 'Guides', about: 'À propos', menu: 'Menu', quote: 'Comparer les offres' },
+  nav: { compare: 'Comparer', guides: 'Guides', tools: 'Outils', observatory: 'Observatoire', about: 'À propos', menu: 'Menu', quote: 'Comparer les offres' },
   langName: 'Français',
   notice: 'Voyavist est un site de marketing pour le comparateur HelloSafe. Nous ne vendons pas d’assurance.',
   home: {
-    title: 'Voyavist - quels assureurs couvrent votre voyage ?',
+    title: 'Comparateur d’assurance voyage | Voyavist',
     description: 'Comparez les assurances voyage ouvertes à votre âge, votre pays et vos dates. Offres HelloSafe en direct, et des guides fondés sur de vraies recherches.',
-    h1: 'Voyez quels assureurs couvrent votre voyage',
+    h1: 'Comparez les assurances voyage adaptées à votre séjour',
     lead: 'Tous les contrats n’acceptent pas tous les voyageurs. Indiquez votre âge, votre pays et vos dates, et ne voyez que les offres qui vous sont ouvertes.',
     formTitle: 'Votre voyage',
     testTitle: 'Même voyage, autre âge',
@@ -124,7 +124,7 @@ const fr: UI = {
     paid: 'Notre rémunération : HelloSafe nous verse une commission si vous souscrivez. Vous payez le même prix que chez HelloSafe.'
   },
   compare: {
-    title: 'Comparer les assurances pour votre voyage | Voyavist',
+    title: 'Devis assurance voyage en direct | Voyavist',
     description: 'Offres d’assurance voyage en direct selon votre âge, votre pays de résidence, vos destinations et vos dates. Plafonds, franchise et documents avant achat.',
     h1: 'Comparez les offres pour votre voyage',
     lead: 'Indiquez l’âge et le pays de résidence réels du voyageur. Ce sont eux qui déterminent les contrats accessibles.',
@@ -176,7 +176,7 @@ const fr: UI = {
   tools: {
     annual: { title: 'Annuel ou temporaire : votre calcul', annual: 'Prix du contrat annuel', max: 'Durée maximale par voyage (jours)', trips: 'Vos voyages de l’année', price: 'Prix en temporaire', days: 'Jours', add: 'Ajouter un voyage', remove: 'Retirer', empty: 'Indiquez le prix annuel et au moins un voyage.', annualWins: 'Le contrat annuel coûte {a} de moins que des contrats séparés.', singleWins: 'Les contrats séparés coûtent {a} de moins.', equal: 'Le prix est le même.', tooLong: 'Voyages plus longs que la limite annuelle : {n}. Nous avons ajouté leur contrat séparé au coût de l’annuel.', note: 'Les prix restent dans votre navigateur. Comparez des contrats aux garanties équivalentes.' },
     flight: { title: 'Les règles européennes s’appliquent-elles ?', from: 'Votre vol part de', to: 'et arrive dans', carrier: 'La compagnie est basée dans', eu: 'l’UE*', other: 'un autre pays', what: 'Ce qui s’est passé', late: 'Arrivée avec 3 h de retard ou plus', short: 'Arrivée avec moins de 3 h de retard', cancelled: 'Vol annulé moins de 14 jours avant', distance: 'Distance jusqu’à la destination finale', d1: 'Jusqu’à 1 500 km', d2: 'De 1 500 à 3 500 km', d3: 'Plus de 3 500 km', cause: 'Raison donnée', c1: 'Technique, équipage ou inconnue', c2: 'Tempête, contrôle aérien ou sécurité', check: 'Vérifier',
-      no: 'Les règles européennes ne semblent pas s’appliquer à ce vol. Le Royaume-Uni a des règles proches pour ses vols. Sinon, voyez les conditions de la compagnie et votre contrat.', yes: 'Les règles européennes peuvent s’appliquer. Indemnité possible : {a} par personne. La compagnie doit aussi vous prendre en charge pendant l’attente.', care: 'Les règles européennes peuvent s’appliquer, mais l’indemnité n’est en général pas due. Repas, boissons et hôtel en cas d’attente de nuit restent dus.', note: '*Y compris l’Islande, la Norvège et la Suisse. Une indication, pas une décision. Pour un vol annulé, un réacheminement arrivant à une heure proche peut réduire ou supprimer l’indemnité.' }
+      no: 'Les règles européennes ne semblent pas s’appliquer à ce vol. Le Royaume-Uni a des règles proches pour ses vols. Sinon, voyez les conditions de la compagnie et votre contrat.', yes: 'Les règles européennes peuvent s’appliquer. Indemnité maximale possible : {a} par personne avant réduction éventuelle. La prise en charge dépend de la perturbation.', care: 'Les règles européennes peuvent s’appliquer, mais l’indemnité n’est en général pas due. Repas, boissons et hôtel en cas d’attente de nuit restent dus.', note: '*Y compris l’Islande, la Norvège et la Suisse. Une indication, pas une décision. Un réacheminement peut réduire ou supprimer l’indemnité en cas d’annulation ; certains retards long-courriers de 3 à 4 h peuvent être indemnisés à la moitié du maximum affiché. Consultez les règles officielles.' }
   },
   about: {
     title: 'À propos de Voyavist : qui, comment, rémunération',

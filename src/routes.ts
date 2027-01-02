@@ -2,8 +2,16 @@ export const LOCALES = ['en', 'fr'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const INTL: Record<Locale, string> = { en: 'en-GB', fr: 'fr-FR' };
 
-export type PageKey = 'home' | 'compare' | 'guides' | 'about' | 'editor' | 'terms' | 'privacy';
+export type PageKey = 'home' | 'compare' | 'guides' | 'about' | 'editor' | 'terms' | 'privacy' | 'tools' | 'observatory' | 'eligibility' | 'cards' | 'requirements' | 'activities' | 'cancelcalc' | 'claims';
 export const PAGE_PATHS: Record<PageKey, Record<Locale, string>> = {
+  tools: { en: '/travel-tools', fr: '/fr/outils-voyage' },
+  observatory: { en: '/observatory', fr: '/fr/observatoire' },
+  eligibility: { en: '/travel-tools/insurance-eligibility', fr: '/fr/outils-voyage/eligibilite-assurance' },
+  cards: { en: '/travel-tools/bank-card-cover', fr: '/fr/outils-voyage/comparateur-carte-bancaire' },
+  requirements: { en: '/travel-tools/insurance-requirements', fr: '/fr/outils-voyage/assurance-obligatoire' },
+  activities: { en: '/travel-tools/sports-cover', fr: '/fr/outils-voyage/garanties-sports' },
+  cancelcalc: { en: '/travel-tools/cancellation-calculator', fr: '/fr/outils-voyage/calcul-annulation' },
+  claims: { en: '/travel-tools/claim-checklist', fr: '/fr/outils-voyage/dossier-sinistre' },
   home: { en: '/', fr: '/fr' },
   compare: { en: '/compare', fr: '/fr/comparer' },
   guides: { en: '/guides', fr: '/fr/guides' },
